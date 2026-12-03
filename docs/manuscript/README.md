@@ -15,6 +15,10 @@ its research editions against the required campaigns and receipts.
 Previously rendered native editions should be replayed using the
 source revision and input paths recorded in their own receipts.
 
+To read the released full paper, use the [v1.1.0 PDF and HTML editions](../publication/README.md#read-the-published-manuscript)
+and their verification records. The build below produces the offline companion
+from this checkout.
+
 ## Build the offline companion
 
 Run from a Rikishi source checkout with Git, uv, Python 3.12,
