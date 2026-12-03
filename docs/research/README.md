@@ -8,4 +8,8 @@ Follow the selected finite studies, numerical methods and primary-source interpr
 - [Interpret alignment precedent](precedent-alignment.md)
 - [Primary scholarship and claim ledger](scholarship.md)
 
+Start with [portable replay and trust](research.md#portable-replay-and-trust) when
+you have a retained study report. See the [research contributor guide](AGENTS.md)
+when documenting inputs, source evidence, or interpretation.
+
 Return to the [documentation map](../README.md).
