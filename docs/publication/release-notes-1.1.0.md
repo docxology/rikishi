@@ -41,13 +41,12 @@ the changed source.
 
 ## Publication record
 
-The intended objects are a new `v1.1.0` GitHub release and distinct versioned
-Zenodo software and manuscript records. Software is MIT licensed; the original
-manuscript and figures are CC BY 4.0, with third-party exceptions retained in
-the notices and actual file inventory. Fill the release record with actual
-public links, record identifiers, publication dates and independently verified
-download digests only after those events occur. The cited alignment precedent
-DOI does not identify Rikishi.
+The [published manuscript and checksums](README.md#read-the-published-manuscript)
+belong to the tagged `v1.1.0` source. The GitHub release lists distinct versioned
+records for the [software](https://doi.org/10.5281/zenodo.23987623) and
+[manuscript](https://doi.org/10.5281/zenodo.23987671). Software uses the MIT
+license. Original manuscript text and figures use CC BY 4.0, with third-party
+terms retained in the notices and file inventory.
 
 Microsoft Word and physical-device behavior, accessible-document operation,
 whole-ontology consistency, general ontology-to-Lean preservation, authenticated
