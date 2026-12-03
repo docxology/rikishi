@@ -30,4 +30,7 @@ records. Each new build has its own source and artifact identities.
 - [Publish a versioned release](release.md)
 - [Version 1.1.0 source changes](release-notes-1.1.0.md)
 
+See the [publication contributor guide](AGENTS.md) when editing these routes or
+describing a release's evidence.
+
 Return to the [documentation map](../README.md).
