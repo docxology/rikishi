@@ -49,8 +49,8 @@ from a synthetic local catalog.
 
 ## Install and choose a workflow
 
-This checkout identifies **1.1.0**. Download its versioned software packages,
-manuscript and verification summary from the
+This checkout identifies software version **1.1.0**. Download the packages and
+manuscript built from the tagged source through the
 [1.1.0 GitHub release](https://github.com/docxology/rikishi/releases/tag/v1.1.0).
 Follow the [release notes](docs/publication/release-notes-1.1.0.md),
 [review guide](docs/publication/review.md) and [release checklist](docs/publication/release-checklist.md).
@@ -269,17 +269,17 @@ provenance. No command automatically publishes to upstream SUMO, PyPI or Zenodo.
 
 ## Review, cite and contribute
 
-- [Review the actual PDF and artifacts](docs/publication/review.md).
-- [Reproduce the manuscript](docs/publication/manuscript.md) and
+- [Read the published v1.1.0 manuscript](docs/publication/README.md#read-the-published-manuscript)
+  and [review its evidence](docs/publication/review.md).
+- [Choose a manuscript build](docs/manuscript/README.md) and
   [understand verification scopes](docs/methods/verification.md).
-- [Cite the software](CITATION.cff); cite the manuscript's real record separately
-  once published. The alignment-precedent digital object identifier (DOI) above is not Rikishi's DOI.
+- [Cite the software](CITATION.cff) and use the separate
+  [versioned manuscript record](https://doi.org/10.5281/zenodo.23987671) when citing the paper.
 - [Read the changes](CHANGELOG.md),
   [contribute](docs/development/contributing.md), or
   [report a security concern](SECURITY.md).
 - [Prepare the GitHub/Zenodo release](docs/publication/release.md).
 
 Use the exact tag and attached checksum inventories when downloading a published
-edition. A local output path or an earlier release's successful checks do not
-qualify changed 1.1.0 source or artifacts. Verified archival identifiers belong to the
-specific software and manuscript records they identify.
+edition. The release verification applies to the identified source and artifact
+bytes. A later checkout or local build needs its own evidence.
