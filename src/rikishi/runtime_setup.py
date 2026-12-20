@@ -100,11 +100,11 @@ def main(argv: list[str] | None = None) -> None:
     profiles.add_argument("--core-only", action="store_true", help="Load the default upstream core and mid-level profile")
     profiles.add_argument("--all-domains", action="store_true", help="Explore every top-level KIF, including demo subsets")
     args = parser.parse_args(argv)
-    vault = Path(os.environ.get("RIKISHI_VAULT_ROOT", str(ROOT.parents[3]))).resolve()
+    vault = Path(os.environ.get("RIKISHI_STORAGE_ROOT", str(ROOT.parents[3]))).resolve()
     if not vault.is_mount():
-        raise RuntimeError("GitVault must be mounted before bootstrap")
+        raise RuntimeError("Selected external storage must be mounted before bootstrap")
     if not ROOT.is_relative_to(vault):
-        raise RuntimeError("Bootstrap checkout must reside on GitVault")
+        raise RuntimeError("Bootstrap checkout must reside on the selected storage mount")
     RUNTIME.mkdir(parents=True, exist_ok=True)
     UPSTREAM.mkdir(exist_ok=True)
     tmp = RUNTIME / "tmp"

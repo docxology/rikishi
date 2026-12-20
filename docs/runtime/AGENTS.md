@@ -1,6 +1,6 @@
 # Working on Rikishi runtime guides
 
-- Follow the native workstation guide for GitVault setup, locked dependencies,
+- Follow the native workstation guide for workstation setup, locked dependencies,
   and Python prefix checks. Route local catalog and portable finite workflows to
   their own setup instructions. [Native setup](../getting-started/installation.md#native-workstation-workflow) · [Portable setup](../getting-started/installation.md#portable-methods-from-a-source-checkout)
 - Keep the source and tool revisions, declared problem, and native status with

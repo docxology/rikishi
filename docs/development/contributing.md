@@ -30,23 +30,20 @@ logs or an inferred diagnosis.
 
 ## Workstation admission and isolated tests
 
-On the managed GitVault workstation, source `scripts/env.sh`, verify that both
-Python prefixes are external, and acquire the supported repository lease for
-commands that mutate or test canonical state. From the vault root, for example:
+Set `RIKISHI_STORAGE_ROOT` to the physical mount point containing this
+checkout and both Python prefixes. Verify ownership and use an isolated
+Git worktree for changes. Serialize gates sharing a common Git store.
 
 ```bash
-./_tools/vault --wait with-repo --label rikishi-full-check docxology/rikishi -- \
-  bash -c '
-    set -euo pipefail
-    source scripts/env.sh
-    unset PYTHONPATH VIRTUAL_ENV
-    export UV_PROJECT_ENVIRONMENT="$PWD/.venv"
-    export UV_PYTHON="$PWD/.venv/bin/python"
-    task_tmp=$(mktemp -d "${TMPDIR%/}/rikishi-check.XXXXXX")
-    export PYTEST_ADDOPTS="--basetemp=$task_tmp/pytest -p no:cacheprovider"
-    export PYTHONDONTWRITEBYTECODE=1 UV_FROZEN=1 UV_NO_SYNC=1 UV_OFFLINE=1
-    make check
-  '
+set -euo pipefail
+source scripts/env.sh
+unset PYTHONPATH VIRTUAL_ENV
+export UV_PROJECT_ENVIRONMENT="$PWD/.venv"
+export UV_PYTHON="$PWD/.venv/bin/python"
+task_tmp=$(mktemp -d "${TMPDIR%/}/rikishi-check.XXXXXX")
+export PYTEST_ADDOPTS="--basetemp=$task_tmp/pytest -p no:cacheprovider"
+export PYTHONDONTWRITEBYTECODE=1 UV_FROZEN=1 UV_NO_SYNC=1 UV_OFFLINE=1
+make check
 ```
 
 This example assumes prerequisites and the locked environment are already
@@ -58,7 +55,7 @@ owner's artifacts.
 
 Different repositories can proceed concurrently. The same repository identity
 or shared Git store serializes. Never remove `index.lock`, ref locks or held
-GitVault lock files; request the correct admission rather than bypassing it.
+workstation lock files; request the correct admission rather than bypassing it.
 An unrelated repository's tests do not gate this project's work. Collection-wide
 configuration, migration and shared-tool deployment retain their genuine
 exclusive-admission requirements.

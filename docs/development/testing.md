@@ -80,11 +80,11 @@ not be added to the source distribution merely to make tests pass.
 
 Bridge-figure output-boundary controls reject before opening the packet. On
 mounted project storage, an occupied destination raises `FileExistsError`; on a
-worker without mounted GitVault storage, the earlier storage guard raises the
+worker without mounted external storage, the earlier storage guard raises the
 specific `BridgeFigureError` instead. Both are tested as rejection outcomes;
 packet-access `FileNotFoundError` is not accepted. Existing directories remain
 empty and aliases remain intact. Symlinked and missing parents retain their
-separate rejection controls. This does not permit rendering off GitVault.
+separate rejection controls. This does not permit rendering off workstation.
 
 The fresh public-acquisition integration case performs real HTTPS requests to
 the pinned source Uniform Resource Locators (URLs). It requires network
@@ -141,7 +141,7 @@ uv run --locked --no-sync rikishi cache-diagnostic \
 ```
 
 Its parent must exist and its destination must be new. Production requires the
-installed pinned SUMO/Sigma/dependency authority, mounted GitVault storage,
+installed pinned SUMO/Sigma/dependency authority, mounted external storage,
 external Python and Java runtimes, Sigma configuration and the actual JVM library
 expected by the current producer. Success requires five observed cases, stable
 bindings and `semantic_validation=false`; exit status alone is insufficient.
@@ -223,7 +223,7 @@ and a copied or rehashed report does not authenticate historical execution.
 
 The full native suite regenerates manuscript artifacts. Retain
 `output/manuscript/render-receipt.json` with the matching visual inspection.
-The GitVault repository-operation lease serializes shared workstation gates and
+The workstation repository-operation lease serializes shared workstation gates and
 publication; it is a workstation coordination mechanism, not a package dependency.
 
 `make check` prepares/reverifies the public inputs and runs the full sequence above.

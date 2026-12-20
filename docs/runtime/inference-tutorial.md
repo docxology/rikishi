@@ -42,7 +42,7 @@ the conjecture and retaining the contradiction diagnostic prevents a bare
 
 ## Establish the actual environment
 
-Run from the checkout on mounted GitVault:
+Run from the checkout on mounted external storage:
 
 ```bash
 source scripts/env.sh

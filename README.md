@@ -75,8 +75,8 @@ uv run rikishi bridge-catalog
 uv run rikishi inference-catalog
 ~~~
 
-For the documented native workstation layout, from this checkout on mounted
-GitVault:
+For the documented native workstation layout, from this checkout on the mounted
+external workspace, set `RIKISHI_STORAGE_ROOT` to the physical mount point:
 
 
 ```bash

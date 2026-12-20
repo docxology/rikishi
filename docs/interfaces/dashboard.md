@@ -259,7 +259,7 @@ The declared figure export contains `bridge-evidence.png`,
 `bridge-free-energy.png`, `bridge-native-controls.png`, their three `.svg`
 counterparts, `bridge-explorer.html`, and `bridge-figure-inputs.json`. Figure
 generation requires strict report replay and a fresh output directory with an
-existing symlink-free parent on mounted GitVault. The offline explorer exposes
+existing symlink-free parent on mounted external storage. The offline explorer exposes
 retained cases and Lean source alongside finite candidate exploration. Its
 candidate coordinate is `q(false)=q0`, with `q(true)=1-q0`; moving it computes
 numerical values without executing a new proof. A display of retained proof

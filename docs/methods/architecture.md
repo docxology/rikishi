@@ -280,7 +280,7 @@ The command-line bridge supports production, replay, inspection and figure
 export. HTTP and MCP expose only catalog and existing report/case inspection;
 neither starts a compiler or prover. Figure export derives three PNG/SVG pairs,
 `bridge-explorer.html`, and `bridge-figure-inputs.json` after strict replay into a
-fresh directory with an existing symlink-free parent on mounted GitVault. The
+fresh directory with an existing symlink-free parent on mounted external storage. The
 offline explorer exposes retained cases/Lean source and finite candidate
 calculations; interactive numerical exploration executes no new proof.
 `GET /api/bridge/explorer` derives that view from the same explicit saved-report

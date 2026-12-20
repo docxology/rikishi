@@ -161,10 +161,13 @@ def diagnose_cache_inheritance(root: Path, output: Path, *, timeout: int = 60) -
     if output.exists() or output.is_symlink():
         raise FileExistsError(output)
     checked_source_path(output.parent)
-    vaults = [p for p in (root, *root.parents) if p.name == "GitVault" and os.path.ismount(p)]
-    _require(bool(vaults), "mounted GitVault repository required")
-    _require(all(Path(p).resolve().is_relative_to(vaults[0]) for p in (sys.prefix, sys.base_prefix)),
-             "both Python prefixes must resolve on GitVault")
+    storage = os.environ.get("RIKISHI_STORAGE_ROOT")
+    mount = Path(storage).resolve() if storage else Path("/")
+    _require(bool(storage) and str(mount) == storage and mount != mount.parent
+             and os.path.ismount(mount) and root.is_relative_to(mount),
+             "repository on the selected external mount required")
+    _require(all(Path(p).resolve().is_relative_to(mount) for p in (sys.prefix, sys.base_prefix)),
+             "both Python prefixes must resolve on the selected storage mount")
     output.mkdir()
     deadline = time.monotonic() + timeout
     report: dict[str, JsonValue] = {"status": "failed", "semantic_validation": False,
@@ -208,7 +211,7 @@ def diagnose_cache_inheritance(root: Path, output: Path, *, timeout: int = 60) -
         _save(output / "jar-content.json", jar_content)
         native = NativeEnvironment.model_validate_json(read_regular(root / ".rikishi/runtime/environment.json"))
         java_home = checked_source_path(Path(native.JAVA_HOME))
-        _require(java_home.is_relative_to(vaults[0]), "Java toolchain must be on GitVault")
+        _require(java_home.is_relative_to(mount), "Java toolchain must be on the selected storage mount")
         java, javac = java_home / "bin/java", java_home / "bin/javac"
         for path in [root / p for p in [AUTHORITY, ADAPTER, "src/rikishi/cache_inheritance.py",
                      "src/rikishi/runtime_process.py", "src/rikishi/runtime_artifacts.py",
