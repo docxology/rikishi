@@ -205,6 +205,9 @@ these working files; copy an experiment to a named evidence directory to retain 
 
 ## Python
 
+See the [local API guide](../api/README.md) for the SQLite index, term results,
+and a synthetic catalog you can run offline.
+
 ```python
 from pathlib import Path
 from rikishi.ontology import OntologyIndex
