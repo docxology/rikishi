@@ -9,7 +9,7 @@ All paths and commands below are relative to the repository root.
 
 Read the repository README and `docs/runtime/runtime.md` before starting a runtime. Run
 commands from the repository's configured environment and keep source, caches,
-temporary files, and outputs on the mounted GitVault volume where required.
+temporary files, and outputs on the mounted external volume where required.
 
 1. Run `uv run rikishi --help` and inspect the relevant subcommand's help.
 2. Run `uv run rikishi verify-source` to check current KIF hashes and revision

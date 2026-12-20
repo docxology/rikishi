@@ -440,7 +440,7 @@ def render_bridge_figures(path: Path, output: Path, *, trusted_report_sha256: st
     """Export three source-bound PNG/SVG figures, inputs and an offline explorer.
 
     The output directory must be new with an existing, symlink-free parent on
-    the project's mounted GitVault storage. Failed exports remain for inspection.
+    the project's mounted external storage. Failed exports remain for inspection.
     """
     parent = checked_source_path(output.parent)
     vault = next((ancestor for ancestor in Path(__file__).resolve().parents

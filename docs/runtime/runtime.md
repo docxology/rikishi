@@ -9,7 +9,7 @@ Sigma-mediated query use different input preparation paths; identify the path
 before interpreting a status. The [inference tutorial](inference-tutorial.md)
 develops the logical distinctions with controlled source-bound examples.
 
-Run from the mounted repository with both Python prefixes on GitVault:
+Run from the mounted repository with both Python prefixes on the selected storage mount:
 
 ```bash
 source scripts/env.sh
