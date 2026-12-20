@@ -49,7 +49,7 @@ shared directory containing another run's retained evidence.
 
 ## External publication caches
 
-For source work on the managed GitVault workstation, `source scripts/env.sh`
+For source work on the managed workstation, `source scripts/env.sh`
 binds `TEXMFVAR`, `TEXMFCONFIG` and `TEXMFCACHE` to the external Rikishi cache
 root, alongside Python, plotting and temporary-file caches. This prevents
 publication tools from writing their user caches/configuration under the internal
@@ -90,8 +90,8 @@ Each changed candidate still needs its own actual hosted result.
 ## Native workstation workflow
 
 The current native bootstrap enforces a mounted external workspace and a
-checkout beneath it. The supplied environment script expects the GitVault
-`Username/` layout. Automatic native provisioning targets Apple Silicon macOS;
+checkout beneath it. Set `RIKISHI_STORAGE_ROOT` to the physical path of that
+mount before sourcing `scripts/env.sh`. Automatic native provisioning targets Apple Silicon macOS;
 other hosts require an externally installed Java runtime and further native
 prerequisite preparation. This is a concrete support boundary, not a tested
 general Linux/Windows installer.
@@ -110,8 +110,7 @@ Matplotlib and temporary storage external, and retain `UV_LINK_MODE=copy` when
 uv crosses filesystems. Do not create a replacement local checkout when the
 external volume is absent.
 
-GitVault operators run project mutations and gates under the supported
-`with-repo docxology/rikishi` repository admission, as described in
+Confirm writer ownership before mutations or gates, as described in
 [contributing](../development/contributing.md). The same repository and shared Git store
 serialize; unrelated repository leases remain compatible. A different project's
 tests are not a prerequisite for Rikishi. Genuine collection-wide deployment,

@@ -153,7 +153,7 @@ uv run --locked --no-sync rikishi bridge-figures output/bridge/bridge-report.jso
 
 Select `--prover v` for a Vampire-only packet; the default case selection does not
 silently substitute a missing E run. Figure output must be a new directory under
-an existing symlink-free parent on mounted GitVault. The exporter declares
+an existing symlink-free parent on mounted external storage. The exporter declares
 `bridge-evidence.png`, `bridge-free-energy.png`, and `bridge-native-controls.png`,
 their `.svg` counterparts, `bridge-explorer.html`, and `bridge-figure-inputs.json`.
 The offline explorer presents retained case/Lean evidence and finite candidate

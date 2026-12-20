@@ -27,7 +27,7 @@
   publication records.
 
 - Correct the portable bridge-output boundary test for workers without mounted
-  GitVault storage. It now checks the earlier storage rejection as well as the
+  workstation storage. It now checks the earlier storage rejection as well as the
   occupied-target rejection, without accepting packet access or changing the
   renderer's storage policy. The original hosted failure remains recorded.
 

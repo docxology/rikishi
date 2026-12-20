@@ -419,5 +419,5 @@ def test_real_tool_and_adapter_errors(project_root: Path, native_workspace: Path
     assert result["status"] == "failed", result
     assert result["observed_case_count"] == 0
     assert {"shadow": "shadows", "adapter-outputs": "unexpected adapter class output",
-            "compile": "compile: exit", "java-home": "Java toolchain must be on GitVault"}[
+            "compile": "compile: exit", "java-home": "Java toolchain must be on the selected storage mount"}[
                 failure] in str(result["error"])

@@ -135,7 +135,7 @@ matching the acquisition recipe below. No XLSX is packaged or acquired implicitl
 The default source report is newly generated from the audited live index.
 For a fresh installed checkout, use explicit `workbook_path` and `source_report`
 arguments as below; relative paths resolve against `root`. Keep these acquired
-inputs and all outputs on mounted GitVault, source `scripts/env.sh`, and use the
+inputs and all outputs on mounted external storage, source `scripts/env.sh`, and use the
 locked Python 3.12 environment. Bootstrap the pinned SUMO source and native
 provers using the existing runtime setup workflow first. The study refuses a
 different SUMO revision or complete-file hash.
