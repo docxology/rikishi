@@ -33,7 +33,7 @@ helps turn a domain idea into explicit assumptions and competency questions.
 | Run or diagnose native reasoning | [Runtime](runtime/README.md) | [Installed systems](runtime/runtime.md), [inference tutorial](runtime/inference-tutorial.md), [fresh cache controls](runtime/cache-inheritance.md) |
 | Understand method contracts | [Methods](methods/README.md) | [Architecture](methods/architecture.md), [inference](methods/inference-methods.md), [bridge](methods/bridge-methods.md), [semantic transport](methods/semantic-transport.md) |
 | Connect ontology modeling to finite probability and action | [Research](research/README.md) | [Worked conceptual connection](sumo/sumo-fep-simulations.md), [finite study](research/research.md), [Active Inference](research/active-inference.md) |
-| Inspect results through software interfaces | [Interfaces](interfaces/README.md) | [Dashboard](interfaces/dashboard.md), [interface reference](interfaces/api.md) |
+| Inspect results through software interfaces | [Interfaces](interfaces/README.md) | [Local Python API](api/README.md), [dashboard](interfaces/dashboard.md), [interface reference](interfaces/api.md) |
 | Read, reproduce or review the manuscript | [Publication](publication/README.md) | [Published editions](publication/README.md#read-the-published-manuscript), [source and build routes](manuscript/README.md), [review guide](publication/review.md) |
 | Contribute and run quality gates | [Development](development/README.md) | [Testing](development/testing.md), [current state](development/current-state.md), [roadmap](development/roadmap.md), [contributing](development/contributing.md) |
 
