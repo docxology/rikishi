@@ -87,7 +87,7 @@ figure while retaining its text and marker distinctions.
 ## Focused verification and integration boundary
 
 Run `tests/manuscript/test_research_figures.py` with the declared uv environment
-and a fresh GitVault `--basetemp` beneath the assigned evidence directory. Its
+and a fresh workstation `--basetemp` beneath the assigned evidence directory. Its
 module fixture runs real E and Vampire campaigns once per invocation. For a
 layout-only followup, `RIKISHI_RESEARCH_FIGURE_TEST_REPORTS` can supply a JSON
 array of two existing E/V report paths; both must pass portable validation before

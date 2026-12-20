@@ -131,7 +131,7 @@ def test_installed_bootstrap_is_repeatable(project_root, tmp_path):
         subprocess.run(["git", "-C", str(checkout), "config", "--local",
                         "core.fsmonitor", "false"], stdin=subprocess.DEVNULL, check=True, capture_output=True)
     environment = dict(os.environ, RIKISHI_ROOT=str(private),
-                       RIKISHI_VAULT_ROOT=str(project_root.parents[3]))
+                       RIKISHI_STORAGE_ROOT=os.environ["RIKISHI_STORAGE_ROOT"])
     for attempt in range(2):
         completed = subprocess.run(
             [sys.executable, "-c", "from rikishi.runtime_setup import main; main([])"],

@@ -2,7 +2,7 @@
 
 Implement in `src/rikishi/`; scripts and CLI commands orchestrate those methods.
 Use Python 3.12 and `uv sync --locked`. Keep source, environments, caches, temporary
-files and outputs on mounted GitVault; source `scripts/env.sh` and verify both
+files and outputs on mounted external storage; source `scripts/env.sh` and verify both
 Python prefixes before work.
 
 Run `make check` for lint, static types, the full native test suite, coverage gates,

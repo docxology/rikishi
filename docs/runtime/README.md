@@ -13,7 +13,7 @@ For catalog inspection and finite methods, start with the
 ## Python qualification
 
 The documented native workflow uses Python 3.12, the committed uv lock, and
-mounted GitVault. The v1.1.0 verification summary records the release's full
+mounted external storage. The v1.1.0 verification summary records the release's full
 qualification on CPython 3.12.13. [Native workstation setup](../getting-started/installation.md#native-workstation-workflow) · [Release verification summary](https://github.com/docxology/rikishi/releases/download/v1.1.0/rikishi-1.1.0-verification.md)
 
 The reader-guide revision ran 35 focused tests on each of CPython 3.12.14,
