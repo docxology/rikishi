@@ -14,7 +14,8 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked
-      - run: uv run ruff check src tests scripts
+      - run: uv run --locked --no-sync python scripts/sync_skills.py
+      - run: uv run --locked --no-sync ruff check src tests scripts typings
       - name: Check out the pinned renderer source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,7 +34,9 @@ jobs:
       - run: |
           mkdir -p .rikishi/portable-inputs
           uv run --locked --no-sync python scripts/prepare_portable_inputs.py --output .rikishi/portable-inputs/ci
-      - run: uv run pytest -m 'not integration'
+      - run: uv run --locked --no-sync pytest -m 'not integration'
         env:
           RIKISHI_PORTABLE_INPUTS: .rikishi/portable-inputs/ci
+      # The core/infrastructure coverage floors are measured by the full native
+      # gate (`make check`); the portable selector excludes native-only paths.
       - run: uv build

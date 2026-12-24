@@ -111,4 +111,6 @@ printf '%s\n' "$renderer/projects/working/rikishi/output"
 Under that output directory, `data/catalog-index.json` holds the
 observations, `figures/catalog-index.png` visualizes the retrieved
 edges, `pdf/` and `web/` hold the rendered editions, and `reports/`
-contains validation and provenance records.
+contains validation and provenance records. The [results](03_results.md)
+page embeds the tracked deterministic preview
+[`figures/catalog-index.png`](figures/catalog-index.png) of the same graph.
