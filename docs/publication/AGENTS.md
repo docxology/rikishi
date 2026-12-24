@@ -1,6 +1,6 @@
 # Working on Rikishi publication guides
 
-- Keep the released PDF, reader bundle, asset inventory, checksums, and
+- Keep the released Portable Document Format (PDF), reader bundle, asset inventory, checksums, and
   verification summary tied to the same version and source revision.
   [Published editions](README.md#read-the-published-manuscript)
 - Route work on the synthetic catalog to the offline companion recipe. Use the

@@ -4,7 +4,7 @@
   Route explanations of method and evidence to the
   [verification guide](methods/verification.md).
 - Preserve the source revision and file or formula locator when describing a
-  SUMO example. Follow the [method contracts](methods/architecture.md) when
+  Suggested Upper Merged Ontology (SUMO) example. Follow the [method contracts](methods/architecture.md) when
   describing asserted edges, theorem-prover results, finite calculations, or
   Lean proofs. Each has its own evidence and assumptions.
 - Route manuscript questions to the [source index](manuscript/README.md) and

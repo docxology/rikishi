@@ -1,6 +1,7 @@
-# Working on Rikishi SUMO guides
+# Working on Rikishi Suggested Upper Merged Ontology (SUMO) guides
 
-- Use the [SUMO index](README.md) for ontology, SUO-KIF, and systems explanations.
+- Use the [SUMO index](README.md) for ontology, Standard Upper Ontology
+  Knowledge Interchange Format (SUO-KIF), and systems explanations.
   Ground examples in the pinned SUMO revision, complete formula, and inclusive
   file and line span. [Source demonstrations](sumo-demonstrations.md)
 - Describe the scope of queries and asserted-edge projections with their filters,
