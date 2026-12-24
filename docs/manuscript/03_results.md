@@ -11,4 +11,4 @@ absent from SampleCup's direct parent list, even though the fixture
 contains an implication that can be used to reason about that
 membership.
 
-![Directed asserted relations retrieved from the fixture. SampleCup is an instance of Cup and Cup is a subclass of Container.](../../output/figures/catalog-index.png)
+![Directed asserted relations retrieved from the fixture. SampleCup is an instance of Cup and Cup is a subclass of Container.](figures/catalog-index.png)
