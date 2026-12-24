@@ -4,8 +4,8 @@ Use the shared command, Python, browser and service methods to inspect or produc
 
 - [Command-line reference](api.md)
 - [Python interfaces](api.md#python)
-- [Read-only HTTP routes](api.md#http)
-- [Read-only MCP tools](api.md#mcp)
+- [Read-only Hypertext Transfer Protocol (HTTP) routes](api.md#http)
+- [Read-only Model Context Protocol (MCP) tools](api.md#mcp)
 - [Explore the browser workbench](dashboard.md)
 
 See the [dashboard design system](design-system.md) for interface layout and presentation.

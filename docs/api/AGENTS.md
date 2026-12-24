@@ -1,4 +1,4 @@
-# Maintaining the Rikishi API guides
+# Maintaining the Rikishi application programming interface (API) guides
 
 - Check method names, result fields, and limits against
   [the implementation](../../src/rikishi/ontology.py) and its tests.

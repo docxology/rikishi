@@ -1,7 +1,8 @@
 # Local ontology index
 
 Import `OntologyIndex` from `rikishi.ontology`. Give it a SQLite path, then
-call `build(source_dir)` to index a local directory of SUO-KIF files. The
+call `build(source_dir)` to index a local directory of Standard Upper Ontology
+Knowledge Interchange Format (SUO-KIF) files. The
 build returns counts and parse diagnostics. The
 [ontology query guide](../sumo/ontology-analysis.md#building-an-index) covers
 which files the index admits.

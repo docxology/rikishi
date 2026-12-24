@@ -5,9 +5,9 @@
 The [v1.1.0 GitHub release](https://github.com/docxology/rikishi/releases/tag/v1.1.0)
 publishes the native research manuscript from [its tagged source](https://github.com/docxology/rikishi/tree/73baf0cdd9e9a2e91d2b988338958b4a97f29bc0).
 
-- [Read the PDF](https://github.com/docxology/rikishi/releases/download/v1.1.0/rikishi-1.1.0-paper.pdf)
+- [Read the Portable Document Format (PDF)](https://github.com/docxology/rikishi/releases/download/v1.1.0/rikishi-1.1.0-paper.pdf)
 - [Download the manuscript bundle](https://github.com/docxology/rikishi/releases/download/v1.1.0/rikishi-1.1.0-manuscript-bundle.zip)
-  for the PDF, HTML, Word edition, figures and public evidence extracts. Extract
+  for the PDF, Hypertext Markup Language (HTML), Word edition, figures and public evidence extracts. Extract
   the bundle and open `rikishi-1.1.0-manuscript/web/index.html` to read the HTML.
 - [Read the verification summary](https://github.com/docxology/rikishi/releases/download/v1.1.0/rikishi-1.1.0-verification.md)
   for the source commit, artifact identity, completed checks and review limits.
