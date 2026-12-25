@@ -59,6 +59,22 @@ def test_exit_observation_deadline_rejects_an_actual_live_child() -> None:
         process.wait(timeout=5)
 
 
+def test_linux_observation_treats_a_vanished_process_as_absent(monkeypatch) -> None:
+    import process_observation
+
+    real_open = Path.open
+
+    def open_stat(path: Path, *args, **kwargs):
+        if path == Path("/proc/424242/stat"):
+            raise ProcessLookupError(3, "No such process")
+        return real_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(process_observation.sys, "platform", "linux")
+    monkeypatch.setattr(process_observation.Path, "open", open_stat)
+    monkeypatch.setattr(process_observation.Path, "is_file", lambda path: True)
+    assert process_observation.process_state(424242) == ""
+
+
 @pytest.mark.parametrize("timeout", [0, -1, 6, float("nan"), float("inf"), True])
 def test_exit_observation_rejects_unbounded_or_invalid_deadline(timeout) -> None:
     with pytest.raises(ValueError, match="finite timeout"):
