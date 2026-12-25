@@ -70,8 +70,9 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
+          [[ "$(uname -m)" == "arm64" ]]
           hdiutil create -size 40g -fs APFS -volname RikishiNative \
-            -format SPARSE -ov /tmp/rikishi-native.sparseimage
+            -format UDSP -ov /tmp/rikishi-native.sparseimage
           hdiutil attach /tmp/rikishi-native.sparseimage -mountpoint "$RIKISHI_STORAGE_ROOT"
           mkdir -p "$(dirname "$RIKISHI_ROOT")"
           rsync -a --exclude '.venv' --exclude 'output' --exclude '.rikishi' \
