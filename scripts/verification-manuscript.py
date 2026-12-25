@@ -1,4 +1,4 @@
-"""Verify artifacts: uv run python scripts/verification-manuscript.py."""
+"""Verify artifacts: uv run --locked --no-sync python scripts/verification-manuscript.py."""
 
 from pathlib import Path
 

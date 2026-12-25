@@ -29,7 +29,7 @@ from rikishi.bridge_models import (
     LeanEvidence,
 )
 from rikishi.bridge_study import exact_posterior, probabilities
-from rikishi.fep import PIN
+from rikishi.fep import PIN, resolve_fep_repository
 from rikishi.formal_verification import (
     CompilationReceipt,
     _cache_snapshot,
@@ -315,8 +315,7 @@ def compile_witnesses(root: Path, output: Path, study: BridgeStudy) -> LeanEvide
     """Run later under native admission; canonical sources and caches remain read-only."""
     source = lean_source(study)
     root = checked_source_path(root)
-    repo = checked_source_path(Path(os.environ.get("RIKISHI_FEP_REPO", str(
-        root.parents[2] / "ActiveInferenceInstitute/Public/fep_formal"))))
+    repo = checked_source_path(resolve_fep_repository(root))
     compiler = checked_source_path(Path(os.environ.get("RIKISHI_LEAN", str(
         root.parents[3] / "Local/runtimes/elan/toolchains/leanprover--lean4---v4.35.0/bin/lean"))))
     output = output.absolute()

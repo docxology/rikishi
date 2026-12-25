@@ -178,21 +178,15 @@ def execute(args: argparse.Namespace) -> tuple[object, int]:
 
             return evaluate_model(args.model, logarithmic=args.logarithmic), 0
         case "fep-inspect":
-            from rikishi.fep import inspect_formalization
+            from rikishi.fep import inspect_formalization, resolve_fep_repository
 
-            repo = args.repo or Path(
-                os.environ.get(
-                    "RIKISHI_FEP_REPO",
-                    str(root.parents[2] / "ActiveInferenceInstitute/Public/fep_formal"),
-                )
-            )
+            repo = args.repo or resolve_fep_repository(root)
             return inspect_formalization(repo), 0
         case "fep-verify":
+            from rikishi.fep import resolve_fep_repository
             from rikishi.formal_verification import verify_formalization
 
-            repo = args.repo or Path(os.environ.get(
-                "RIKISHI_FEP_REPO", str(root.parents[2] / "ActiveInferenceInstitute/Public/fep_formal")
-            ))
+            repo = args.repo or resolve_fep_repository(root, require_exists=False)
             compiler = args.compiler or Path(os.environ.get(
                 "RIKISHI_LEAN", str(root.parents[3] / "Local/runtimes/elan/toolchains/"
                                    "leanprover--lean4---v4.35.0/bin/lean")

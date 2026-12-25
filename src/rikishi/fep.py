@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 import re
 import subprocess
 from collections.abc import Sequence
@@ -293,6 +294,25 @@ class FormalizationInspection(TypedDict):
     source: str
     declarations: list[Declaration]
     verification_scope: str
+
+
+def resolve_fep_repository(root: Path, *, require_exists: bool = True) -> Path:
+    """Locate the pinned fep_formal checkout from the environment or workstation layout."""
+    override = os.environ.get("RIKISHI_FEP_REPO")
+    if override:
+        candidate = Path(override).expanduser()
+    else:
+        resolved = root.resolve()
+        if len(resolved.parents) < 3:
+            raise ProbabilityError(
+                f"cannot derive the default fep_formal checkout from {resolved}; set RIKISHI_FEP_REPO"
+            )
+        candidate = resolved.parents[2] / "ActiveInferenceInstitute/Public/fep_formal"
+    if require_exists and not candidate.is_dir():
+        raise FileNotFoundError(
+            f"fep_formal checkout not found at {candidate}; set RIKISHI_FEP_REPO to a pinned checkout"
+        )
+    return candidate
 
 
 def inspect_formalization(repo: Path, revision: str = PIN) -> FormalizationInspection:

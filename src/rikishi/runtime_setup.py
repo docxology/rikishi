@@ -205,7 +205,7 @@ def main(argv: list[str] | None = None) -> None:
         application.extractall(deployment)
     (RUNTIME / "environment.json").write_text(json.dumps({key: env[key] for key in (
         "JAVA_HOME", "CATALINA_HOME", "SIGMA_HOME", "ONTOLOGYPORTAL_GIT", "SIGMA_SRC", "JAVA_OPTS")}, indent=2) + "\n")
-    print("Bootstrap complete. Run uv run python scripts/runtime-sigma.py start")
+    print("Bootstrap complete. Run uv run --locked --no-sync python scripts/runtime-sigma.py start")
 
 
 if __name__ == "__main__":

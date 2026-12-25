@@ -22,7 +22,7 @@ from PIL import Image
 from pydantic import BaseModel, ConfigDict, JsonValue, TypeAdapter
 
 from rikishi.cache_replay import replay_cache
-from rikishi.fep import ProbabilityError, free_energy, inspect_formalization
+from rikishi.fep import ProbabilityError, free_energy, inspect_formalization, resolve_fep_repository
 from rikishi.manuscript_provenance import (
     RENDERER_REVISION,
     ArtifactRecord,
@@ -907,7 +907,7 @@ def verify_manuscript(root: Path) -> None:
         negative_control = str(error)
     else:
         raise AssertionError("unnormalized prior was accepted")
-    inspection = inspect_formalization(root.parents[2] / "ActiveInferenceInstitute/Public/fep_formal")
+    inspection = inspect_formalization(resolve_fep_repository(root))
     result = {
         "renderer_imported_modules_verified": len(receipt.renderer_imported_sources),
         "active_template_worktree_used": receipt.template_worktree_used,

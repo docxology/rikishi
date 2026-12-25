@@ -12,6 +12,7 @@ from rikishi.fep import (
     demo,
     free_energy,
     inspect_formalization,
+    resolve_fep_repository,
 )
 
 
@@ -57,6 +58,36 @@ def test_zero_candidate_mass_is_well_defined():
 def test_missing_formalization_is_rejected(tmp_path: Path):
     with pytest.raises(FileNotFoundError):
         inspect_formalization(tmp_path / "absent")
+
+
+def test_formalization_repository_uses_environment_override(tmp_path: Path, monkeypatch):
+    checkout = tmp_path / "relocated/fep_formal"
+    checkout.mkdir(parents=True)
+    monkeypatch.setenv("RIKISHI_FEP_REPO", str(checkout))
+
+    assert resolve_fep_repository(tmp_path / "unrelated/worktree") == checkout
+
+
+def test_formalization_repository_defaults_to_documented_workstation_layout(
+    tmp_path: Path, monkeypatch
+):
+    monkeypatch.delenv("RIKISHI_FEP_REPO", raising=False)
+    root = tmp_path / "docxology/Public/rikishi"
+    root.mkdir(parents=True)
+    fallback = tmp_path / "ActiveInferenceInstitute/Public/fep_formal"
+    fallback.mkdir(parents=True)
+
+    assert resolve_fep_repository(root) == fallback
+
+
+def test_formalization_repository_rejects_missing_or_shallow_paths(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("RIKISHI_FEP_REPO", str(tmp_path / "missing"))
+    with pytest.raises(FileNotFoundError, match="RIKISHI_FEP_REPO"):
+        resolve_fep_repository(tmp_path)
+
+    monkeypatch.delenv("RIKISHI_FEP_REPO", raising=False)
+    with pytest.raises(ProbabilityError, match="RIKISHI_FEP_REPO"):
+        resolve_fep_repository(Path("/shallow"))
 
 
 @pytest.mark.parametrize("missing", [False, True])

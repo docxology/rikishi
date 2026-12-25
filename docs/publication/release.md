@@ -9,7 +9,7 @@ must subsequently be verified.
 
 The existing [v1.0.0 GitHub release](https://github.com/docxology/rikishi/releases/tag/v1.0.0)
 remains intact. Use the [1.1.0 checklist](release-checklist.md),
-[candidate notes](release-notes-1.1.0.md) and [review guide](review.md) for the
+[1.1.0 release notes](release-notes-1.1.0.md) and [review guide](review.md) for the
 new version. This guide follows the canonical
 [`docxology/template` publication runbook](https://github.com/docxology/template/blob/50ee012974466c230bfd0d23dbece6556c89cf36/docs/guides/publication-runbook.md)
 and its [concept/version DOI policy](https://github.com/docxology/template/blob/50ee012974466c230bfd0d23dbece6556c89cf36/docs/guides/zenodo-doi-strategy.md),

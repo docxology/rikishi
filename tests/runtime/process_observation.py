@@ -79,7 +79,7 @@ def _linux_state(pid: int) -> str:
     try:
         with Path(f"/proc/{pid}/stat").open("rb") as stream:
             raw = stream.read(64 * 1024 + 1)
-    except FileNotFoundError:
+    except (FileNotFoundError, ProcessLookupError):
         if not Path("/proc/self/stat").is_file():
             raise RuntimeError("Linux process filesystem is unavailable") from None
         return ""
