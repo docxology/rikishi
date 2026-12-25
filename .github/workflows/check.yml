@@ -30,7 +30,7 @@ jobs:
           from rikishi.manuscript_provenance import prepare_renderer
           prepare_renderer(Path.cwd(), Path(".rikishi/template-source"))
           PY
-      - run: uv run basedpyright
+      - run: uv run --locked --no-sync basedpyright
       - run: |
           mkdir -p .rikishi/portable-inputs
           uv run --locked --no-sync python scripts/prepare_portable_inputs.py --output .rikishi/portable-inputs/ci

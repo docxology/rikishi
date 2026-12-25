@@ -1,10 +1,10 @@
 # Rikishi roadmap
 
-Updated 2026-11-05 for the 1.1.0 candidate. The
+Updated 2026-11-05 ahead of the 1.1.0 release. The
 [published 1.0.0 release](https://github.com/docxology/rikishi/releases/tag/v1.0.0)
-retains its own source, artifacts and verification summary. Work below concerns
-new source and future research; previous evidence does not qualify a changed
-candidate. See [current methods](current-state.md) and the
+retains its own source, artifacts and verification summary. Work below predates
+the 1.1.0 release and concerns future research; previous evidence does not
+qualify changed inputs. See [current methods](current-state.md) and the
 [release checklist](../publication/release-checklist.md).
 
 ## Current release

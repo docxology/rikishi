@@ -1,11 +1,12 @@
 # Install and choose a workflow
 
 Use the source and lockfile for the version you are reviewing. Download the
-qualified 1.0.0 packages and source from its
-[GitHub release](https://github.com/docxology/rikishi/releases/tag/v1.0.0), or
-work from the current 1.1.0 candidate with its own verification record.
-The documented distribution channel is GitHub Releases; no PyPI installation is
-promised by this guide.
+current 1.1.0 packages and source from its
+[GitHub release](https://github.com/docxology/rikishi/releases/tag/v1.1.0), and
+check its attached verification record. The
+[historical 1.0.0 release](https://github.com/docxology/rikishi/releases/tag/v1.0.0)
+retains its own source and packages. The documented distribution channel is
+GitHub Releases; no PyPI installation is promised by this guide.
 
 ## Inspect a local catalog
 

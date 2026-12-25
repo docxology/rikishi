@@ -41,6 +41,34 @@ def _missing_local_links(root: Path, *, include_generated: bool = True) -> list[
     return missing
 
 
+def test_maintained_uv_run_invocations_are_locked(project_root: Path) -> None:
+    offenders = []
+    for directory in (project_root / "scripts", project_root / "src"):
+        for path in sorted(directory.rglob("*")):
+            if path.suffix not in {".sh", ".py"} or not path.is_file():
+                continue
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if "uv run" not in line:
+                    continue
+                if "--locked" not in line or "--no-sync" not in line:
+                    offenders.append(f"{path.relative_to(project_root)}:{number}: {line.strip()}")
+    assert offenders == []
+
+
+def test_testing_guide_mirrors_locked_makefile_gates(project_root: Path) -> None:
+    text = (project_root / "docs/development/testing.md").read_text(encoding="utf-8")
+    blocks = re.findall(r"```bash\n(.*?)```", text, flags=re.DOTALL)
+    commands = "\n".join(blocks)
+    assert "uv sync --locked" in commands
+    assert "uv run --locked --no-sync pytest" in commands
+    assert "uv run --locked --no-sync python scripts/check_coverage.py" in commands
+    assert "uv run --locked --no-sync ruff check src tests scripts typings" in commands
+    assert "uv run --locked --no-sync basedpyright" in commands
+    for line in commands.splitlines():
+        if "uv run" in line:
+            assert "--locked" in line and "--no-sync" in line, line
+
+
 @pytest.mark.integration
 def test_authored_documentation_links_resolve(project_root: Path) -> None:
     # Given the actual checkout's maintained guides.

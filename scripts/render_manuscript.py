@@ -1,4 +1,4 @@
-"""Render artifacts: uv run python scripts/render_manuscript.py."""
+"""Render artifacts: uv run --locked --no-sync python scripts/render_manuscript.py."""
 
 from pathlib import Path
 

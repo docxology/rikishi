@@ -91,13 +91,14 @@ the pinned source Uniform Resource Locators (URLs). It requires network
 admission independently of offline portable verification and loopback HTTP transfer controls. A denied
 network operation is a failed observation, never a passing acquisition.
 
-Portable selector:
+Portable selector (run `make sync` first so the locked environment exists):
 
 ```bash
+uv sync --locked
 RIKISHI_PORTABLE_INPUTS=.rikishi/portable-inputs/default \
-  uv run pytest -c pyproject.toml -m 'not integration'
-uv run ruff check src tests scripts
-uv run basedpyright
+  uv run --locked --no-sync pytest -c pyproject.toml -m 'not integration'
+uv run --locked --no-sync ruff check src tests scripts typings
+uv run --locked --no-sync basedpyright
 uv build
 ```
 
@@ -187,12 +188,16 @@ After the gate, restore the supported `scripts/runtime-sigma.py run` lifecycle i
 its own terminal or tracked job, wait for initialization to complete, and check
 `scripts/runtime-sigma.py status` from another terminal. See [runtime](../runtime/runtime.md).
 
+The full gate begins with `make sync` (`uv sync --locked`); an outdated lockfile
+must fail rather than silently re-resolve.
+
 ```bash
-uv run pytest --cov=rikishi --cov-report=term-missing \
+uv sync --locked
+uv run --locked --no-sync pytest --cov=rikishi --cov-report=term-missing \
   --cov-report=json:output/coverage.json --junitxml=output/tests.xml
-uv run python scripts/check_coverage.py --output output/coverage-gates.json
-uv run ruff check src tests scripts
-uv run basedpyright
+uv run --locked --no-sync python scripts/check_coverage.py --output output/coverage-gates.json
+uv run --locked --no-sync ruff check src tests scripts typings
+uv run --locked --no-sync basedpyright
 uv build
 ```
 
