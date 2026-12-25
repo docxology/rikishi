@@ -40,3 +40,105 @@ jobs:
       # The core/infrastructure coverage floors are measured by the full native
       # gate (`make check`); the portable selector excludes native-only paths.
       - run: uv build
+
+  native-macos:
+    # Apple Silicon macOS job for the full native gate (`make check`).
+    # The bootstrap and native suite require the checkout beneath a mounted
+    # external storage root with the documented parent layout
+    # (`Local/runtimes/elan`, `ActiveInferenceInstitute/Public/fep_formal`).
+    runs-on: macos-14
+    timeout-minutes: 360
+    permissions:
+      contents: read
+    env:
+      RIKISHI_STORAGE_ROOT: /Volumes/RikishiNative
+      RIKISHI_ROOT: /Volumes/RikishiNative/Username/docxology/Public/rikishi
+      RIKISHI_FEP_REPO: /Volumes/RikishiNative/Username/ActiveInferenceInstitute/Public/fep_formal
+      ELAN_HOME: /Volumes/RikishiNative/Local/runtimes/elan
+      RIKISHI_LEAN: /Volumes/RikishiNative/Local/runtimes/elan/toolchains/leanprover--lean4---v4.35.0/bin/lean
+      RIKISHI_PORTABLE_INPUTS: /Volumes/RikishiNative/Username/docxology/Public/rikishi/.rikishi/portable-inputs/ci
+    defaults:
+      run:
+        working-directory: /Volumes/RikishiNative/Username/docxology/Public/rikishi
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          enable-cache: true
+
+      - name: Provision mounted external storage workspace
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          hdiutil create -size 40g -fs APFS -volname RikishiNative \
+            -format SPARSE -ov /tmp/rikishi-native.sparseimage
+          hdiutil attach /tmp/rikishi-native.sparseimage -mountpoint "$RIKISHI_STORAGE_ROOT"
+          mkdir -p "$(dirname "$RIKISHI_ROOT")"
+          rsync -a --exclude '.venv' --exclude 'output' --exclude '.rikishi' \
+            "$GITHUB_WORKSPACE/" "$RIKISHI_ROOT/"
+
+      - name: Install documented native prerequisites
+        run: |
+          set -euo pipefail
+          brew install graphviz pandoc pandoc-crossref poppler
+          brew install --cask basictex
+          export PATH="/Library/TeX/texbin:$PATH"
+          sudo tlmgr update --self
+          sudo tlmgr install collection-latexrecommended collection-latexextra \
+            collection-fontsrecommended collection-xetex
+          if [[ -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ]]; then
+            echo "RIKISHI_CHROMIUM=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" >> "$GITHUB_ENV"
+          else
+            brew install --cask chromium
+            echo "RIKISHI_CHROMIUM=/Applications/Chromium.app/Contents/MacOS/Chromium" >> "$GITHUB_ENV"
+          fi
+
+      - name: Check out the pinned renderer source
+        run: |
+          set -euo pipefail
+          git init .rikishi/template-source
+          git -C .rikishi/template-source remote add origin https://github.com/docxology/template.git
+          git -C .rikishi/template-source fetch --depth 1 origin \
+            efce6d6f5b3c4e8e2bbf92d8250855a0a9389ae8
+          git -C .rikishi/template-source checkout --detach FETCH_HEAD
+
+      - name: Provision pinned Lean toolchain and fep_formal checkout
+        run: |
+          set -euo pipefail
+          mkdir -p "$ELAN_HOME"
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          "$ELAN_HOME/bin/elan" toolchain install leanprover/lean4:v4.35.0
+          mkdir -p "$(dirname "$RIKISHI_FEP_REPO")"
+          git init "$RIKISHI_FEP_REPO"
+          git -C "$RIKISHI_FEP_REPO" remote add origin \
+            https://github.com/ActiveInferenceInstitute/fep_formal.git
+          git -C "$RIKISHI_FEP_REPO" fetch --depth 1 origin \
+            9a0694f16b8e89b66b2f7f8cc7426c650dd2c4de
+          git -C "$RIKISHI_FEP_REPO" checkout --detach FETCH_HEAD
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cd "$RIKISHI_FEP_REPO/lean"
+          lake exe cache get
+
+      - name: Run the full native gate and coverage floors
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          uv sync --locked
+          uv run --locked --no-sync python -B -c 'import sys; print(sys.prefix); print(sys.base_prefix)'
+          uv run --locked --no-sync python scripts/sync_skills.py
+          uv run --locked --no-sync ruff check src tests scripts typings
+          uv run --locked --no-sync python - <<'PY'
+          from pathlib import Path
+          from rikishi.manuscript_provenance import prepare_renderer
+          prepare_renderer(Path.cwd(), Path(".rikishi/template-source"))
+          PY
+          uv run --locked --no-sync basedpyright
+          uv run --locked --no-sync python scripts/prepare_portable_inputs.py \
+            --output .rikishi/portable-inputs/ci
+          uv run --locked --no-sync rikishi bootstrap
+          uv run --locked --no-sync pytest --cov=rikishi --cov-report=term-missing \
+            --cov-report=json:output/coverage.json --junitxml=output/tests.xml
+          uv run --locked --no-sync python scripts/check_coverage.py \
+            --output output/coverage-gates.json
+          uv build
