@@ -46,7 +46,7 @@ jobs:
     # The bootstrap and native suite require the checkout beneath a mounted
     # external storage root with the documented parent layout
     # (`Local/runtimes/elan`, `ActiveInferenceInstitute/Public/fep_formal`).
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 360
     permissions:
       contents: read
