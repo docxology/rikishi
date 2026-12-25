@@ -135,6 +135,7 @@ jobs:
           prepare_renderer(Path.cwd(), Path(".rikishi/template-source"))
           PY
           uv run --locked --no-sync basedpyright
+          mkdir -p .rikishi/portable-inputs output
           uv run --locked --no-sync python scripts/prepare_portable_inputs.py \
             --output .rikishi/portable-inputs/ci
           uv run --locked --no-sync rikishi bootstrap
