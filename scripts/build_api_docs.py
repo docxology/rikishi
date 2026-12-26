@@ -27,8 +27,7 @@ def _sig(fn: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
 
 def _modname(path: Path) -> str:
     rel = path.relative_to(ROOT).as_posix()
-    if rel.startswith("src/"):
-        rel = rel[4:]
+    rel = rel.removeprefix("src/")
     return rel[:-3].replace("/", ".")
 
 
@@ -46,12 +45,16 @@ def _module_row(path: Path) -> list[str]:
     funcs = []
     classes = []
     for node in tree.body:
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and not node.name.startswith("_"):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and not node.name.startswith(
+            "_"
+        ):
             funcs.append((node.name, _sig(node), _summary(node)))
         elif isinstance(node, ast.ClassDef) and not node.name.startswith("_"):
             methods = []
             for item in node.body:
-                if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)) and not item.name.startswith("_"):
+                if isinstance(
+                    item, (ast.FunctionDef, ast.AsyncFunctionDef)
+                ) and not item.name.startswith("_"):
                     methods.append(item.name)
             classes.append((node.name, _summary(node), methods))
     if classes:
