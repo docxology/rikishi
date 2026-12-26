@@ -99,8 +99,7 @@ def generate() -> str:
             "Portable Network Graphics (PNG); Java archive (JAR); knowledge base (KB); "
             "Cascading Style Sheets (CSS); Structured Query Language (SQL); "
             "Document Object Model (DOM); Institute of Electrical and Electronics Engineers (IEEE); "
-            "Knowledge Engineering Environment (KEE); Secure Hash Algorithm 256-bit (SHA-256).",
-            "",
+            "Knowledge Engineering Environment (KEE); Secure Hash Algorithm 256-bit (SHA-256)."
         ),
         "",
         "The E theorem prover and Vampire are abbreviated E/V in API summaries.",
