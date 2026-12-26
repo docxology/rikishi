@@ -127,7 +127,7 @@ def audit_repo(root: Path, package: str | None = None) -> dict[str, object]:
         checks, "ci.workflow", "required", bool(workflow.strip()), ".github/workflows/*.yml", "ci"
     )
     ci_runs_tests = bool(
-        re.search(r"pytest|uv run|npm test|pnpm test|run\.sh|make test|unittest", workflow)
+        re.search(r"pytest|uv\s+run|npm test|pnpm test|run\.sh|make test|unittest", workflow)
     )
     _check(checks, "ci.runs-tests", "required", ci_runs_tests, "workflow invokes tests", "ci")
     ci_checks_manuscript = bool(

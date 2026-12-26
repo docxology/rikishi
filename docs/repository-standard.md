@@ -1,5 +1,7 @@
 # docxology public-repository standard (v0.1.0)
 
+Terminology: application programming interface (API); digital object identifier (DOI); Secure Hash Algorithm 256-bit (SHA-256).
+
 This document is the normative standard for repositories in the `docxology`
 fleet. It is aligned with `docxology/template` (the manuscript-rendering and
 research-codebase meta-repo) and demonstrated by this repository,

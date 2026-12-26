@@ -1,5 +1,7 @@
 # Verification — Rikishi: Reproducible operation and analysis of the Suggested Upper Merged Ontology
 
+Terminology: application programming interface (API).
+
 Run these checks from a clean checkout (`v1.1.0`):
 
 ```bash
