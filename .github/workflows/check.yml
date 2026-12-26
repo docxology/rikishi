@@ -37,6 +37,5 @@ jobs:
       - run: uv run --locked --no-sync pytest -m 'not integration'
         env:
           RIKISHI_PORTABLE_INPUTS: .rikishi/portable-inputs/ci
-      # The core/infrastructure coverage floors are measured by the full native
-      # gate (`make check`); the portable selector excludes native-only paths.
+      - run: uv run --locked --no-sync python scripts/check_doc_links.py
       - run: uv build

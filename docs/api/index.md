@@ -21,6 +21,7 @@ The E theorem prover and Vampire are abbreviated E/V in API summaries.
 - `scripts.build_dashboard` — `scripts/build_dashboard.py`
 - `scripts.check_compliance` — `scripts/check_compliance.py`
 - `scripts.check_coverage` — `scripts/check_coverage.py`
+- `scripts.check_doc_links` — `scripts/check_doc_links.py`
 - `scripts.check_versioning` — `scripts/check_versioning.py`
 - `scripts.demonstrate_sumo` — `scripts/demonstrate_sumo.py`
 - `scripts.prepare_portable_inputs` — `scripts/prepare_portable_inputs.py`
@@ -198,6 +199,18 @@ Audit one repository (or a fleet directory) against the docxology public standar
 ## `scripts.check_coverage`
 
 Source: `scripts/check_coverage.py`
+
+## `scripts.check_doc_links`
+
+Source: `scripts/check_doc_links.py`
+
+Check relative Markdown links in tracked docs outside archived .omo evidence.
+
+| Function | Signature | Summary |
+| --- | --- | --- |
+| `broken_links` | `broken_links(root: Path)` |  |
+| `main` | `main()` |  |
+| `tracked_markdown` | `tracked_markdown(root: Path)` |  |
 
 ## `scripts.check_versioning`
 
