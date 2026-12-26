@@ -283,3 +283,18 @@ provenance. No command automatically publishes to upstream SUMO, PyPI or Zenodo.
 Use the exact tag and attached checksum inventories when downloading a published
 edition. The release verification applies to the identified source and artifact
 bytes. A later checkout or local build needs its own evidence.
+
+<!-- docxology-public-standard -->
+## Public-repository standard
+
+This repository follows the docxology public-repository standard
+([`docs/repository-standard.md`](docs/repository-standard.md)).
+
+- **Documentation:** [`docs/README.md`](docs/README.md) · [`docs/documentation-index.md`](docs/documentation-index.md) · [`docs/verification.md`](docs/verification.md)
+- **Guides:** [`docs/guides/getting-started.md`](docs/guides/getting-started.md) · [`docs/guides/testing.md`](docs/guides/testing.md) · [`docs/guides/manuscript-rendering.md`](docs/guides/manuscript-rendering.md) · [`docs/guides/versioning-and-releases.md`](docs/guides/versioning-and-releases.md)
+- **Manuscript:** [`docs/manuscript/README.md`](docs/manuscript/README.md)
+- **API reference:** [`docs/api/README.md`](docs/api/README.md)
+- **Tests:** `uv run --locked --no-sync pytest -m 'not integration' -q` (see [`tests/`](tests/) and CI under [`.github/workflows/`](.github/workflows/))
+- **License:** see [`LICENSE`](LICENSE)
+- **Citation:** see [`CITATION.cff`](CITATION.cff) and [`CHANGELOG.md`](CHANGELOG.md)
+
