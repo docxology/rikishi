@@ -202,6 +202,20 @@ jobs:
           PY
           test -s .rikishi/sigma/core/KBs/SUMO.tptp
 
+      - name: Check the mounted Mathlib worktree before read-only verification
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          mathlib="$RIKISHI_FEP_REPO/lean/.lake/packages/mathlib"
+          test -e "$mathlib/.git"
+          # Lake has just populated this disposable checkout. Let Git refresh its
+          # stat cache before the verifier repeats the check without index writes.
+          changes=$(GIT_OPTIONAL_LOCKS=1 git -C "$mathlib" status --porcelain --untracked-files=no)
+          if [[ -n "$changes" ]]; then
+            echo "Mathlib has tracked changes" >&2
+            exit 1
+          fi
+
       - name: Build fresh formalization and publication packets with both provers
         run: |
           set -euo pipefail
