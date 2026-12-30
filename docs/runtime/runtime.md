@@ -190,7 +190,7 @@ capture receipts. This comparison establishes complete translated statement
 identity under the recorded policy; it supplies no source-ontology equivalence
 or independent proof-step verification.
 
-The core profile XML embeds absolute paths, including those of the provers.
+The core profile configuration contains absolute paths to both provers.
 Relocating the checkout can therefore change its digest even with identical
 classes, lock and translated statements. The native tests independently
 verify the captured invocation and complete statement sequence, then require
