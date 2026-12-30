@@ -3,7 +3,7 @@
   "jar_contents": {
     ".rikishi/upstream/sigmakee/build/sigmakee.jar": {
       "policy": "complete-jar-content-v1",
-      "content_sha256": "b75282c03fa007c2d10366dd832e3e07ff03cf09dc122093c74cebb280dc3a93",
+      "content_sha256": "5a88202e11ed480f7447004316c42c423a8c2e064d0e059e71ce6881c9d46484",
       "source_revision": "d3cc7b43b38b0b45692291a1b33fe2b1a3de0095"
     },
     ".rikishi/upstream/sigmakee/lib/ant-1.10.15.jar": {

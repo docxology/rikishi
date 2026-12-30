@@ -22,6 +22,8 @@ ROOT = Path(os.environ.get("RIKISHI_ROOT", Path.cwd())).resolve()
 STATE = ROOT / ".rikishi"
 RUNTIME = STATE / "runtime"
 UPSTREAM = STATE / "upstream"
+# Sigma copies this Ant property to the content-bound Built-By field.
+_SIGMA_BUILDER = "-Duser.name=Rikishi"
 
 
 def run(command: list[str], cwd: Path = ROOT, env: dict[str, str] | None = None) -> None:
@@ -134,7 +136,7 @@ def _build_sigma(ant: Path, env: dict[str, str], staging: Path) -> None:
         _stage_dependency(UPSTREAM / sibling / name, staging / name,
                          content=pins.jar_contents[key].content_sha256, archive=pins.bindings[key])
         options.append(f"-D{prop}={staging}")
-    run([executable, *options, "dist"], project, env)
+    run([executable, _SIGMA_BUILDER, *options, "dist"], project, env)
     for jar in staging.glob("*.jar"):
         if read_regular(project / "lib" / jar.name) != read_regular(jar):
             raise ValueError(f"Sigma installed a different dependency: {jar.name}")
@@ -246,7 +248,7 @@ def main(argv: list[str] | None = None) -> None:
         with tempfile.TemporaryDirectory(dir=tmp) as staging:
             _build_sigma(ant, env, Path(staging))
     else:
-        run([str(ant / "bin/ant"), "dist"], UPSTREAM / "sigmakee", env)
+        run([str(ant / "bin/ant"), _SIGMA_BUILDER, "dist"], UPSTREAM / "sigmakee", env)
     deployment = tomcat / "webapps/sigma"
     with zipfile.ZipFile(tomcat / "webapps/sigma.war") as application:
         for name in application.namelist():

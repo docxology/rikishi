@@ -180,8 +180,21 @@ their values changes runtime-visible version semantics and fails identity.
 
 Matching class digests alone does not establish matching non-class resources
 or valid acceptance. Schema 2 observations require fresh execution and complete
-custody checks. The pinned Sigma complete content digest is
-`b75282c03fa007c2d10366dd832e3e07ff03cf09dc122093c74cebb280dc3a93`.
+custody checks.
+
+Sigma writes the Ant user.name property to the Built-By manifest field
+in build.xml at line 434. Both bootstrap paths set that property to
+Rikishi for the final dist target. A local account name would otherwise
+change the executable identity across machines. Changing Built-By alone
+still fails the content check before any case runs. The verifier retains
+the entire field.
+
+Rebuild the runtime and generate a fresh diagnostic packet when moving
+to this authority. Replay historical packets with their original release
+and authority. Keep their manifests and receipts intact.
+
+The pinned Sigma complete content digest is
+`5a88202e11ed480f7447004316c42c423a8c2e064d0e059e71ce6881c9d46484`.
 
 ## Verification and limits
 

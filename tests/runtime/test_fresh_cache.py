@@ -275,7 +275,7 @@ def test_live_binding_change_invalidates_success(
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("mutation", ["repack", "class", "resource", "version", "manifest"])
+@pytest.mark.parametrize("mutation", ["repack", "class", "resource", "version", "manifest", "builder"])
 def test_complete_archive_controls(project_root: Path, native_workspace: Path, mutation: str):
     root = _copy_project(project_root, native_workspace)
     jar = root / SIGMA_JAR
@@ -299,6 +299,9 @@ def test_complete_archive_controls(project_root: Path, native_workspace: Path, m
                 data += b"altered resource"
             if mutation == "version" and entry.filename == "version.properties":
                 data = data.replace(b"build.date=2026-09-24", b"build.date=2026-09-25")
+            if mutation == "builder" and entry.filename == "META-INF/MANIFEST.MF":
+                assert data.count(b"Built-By: Rikishi\r\n") == 1
+                data = data.replace(b"Built-By: Rikishi\r\n", b"Built-By: other-builder\r\n")
             if mutation == "manifest" and entry.filename == "META-INF/MANIFEST.MF":
                 data = data.replace(b"Main-Class: com.articulate.sigma.KB",
                                     b"Main-Class: com.articulate.sigma.KBmanager")
