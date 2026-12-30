@@ -99,6 +99,7 @@ RIKISHI_PORTABLE_INPUTS=.rikishi/portable-inputs/default \
   uv run --locked --no-sync pytest -c pyproject.toml -m 'not integration'
 uv run --locked --no-sync ruff check src tests scripts typings
 uv run --locked --no-sync basedpyright
+uv run --locked --no-sync python scripts/check_doc_links.py
 uv build
 ```
 
@@ -198,6 +199,7 @@ uv run --locked --no-sync pytest --cov=rikishi --cov-report=term-missing \
 uv run --locked --no-sync python scripts/check_coverage.py --output output/coverage-gates.json
 uv run --locked --no-sync ruff check src tests scripts typings
 uv run --locked --no-sync basedpyright
+uv run --locked --no-sync python scripts/check_doc_links.py
 uv build
 ```
 
@@ -410,3 +412,6 @@ Source-bound code review, native checks and visual review have separate evidence
 records. See the
 [content contract](../publication/manuscript.md#final-word-content-projection-and-math-checks)
 and [prioritized TODO](roadmap.md) for the remaining scopes.
+
+
+Relative-link checks scan tracked Markdown outside the archived `.omo/` evidence tree; `.omo/` historical records contain known legacy broken links and are intentionally excluded.
