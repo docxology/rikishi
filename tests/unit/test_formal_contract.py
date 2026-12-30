@@ -1,4 +1,5 @@
 import os
+import subprocess
 import sys
 
 import pytest
@@ -35,6 +36,29 @@ def test_unknown_and_duplicate_audit_records_are_rejected():
         _check_axioms(good + "\n" + good.splitlines()[0])
     with pytest.raises(FormalVerificationError):
         _check_axioms(good.replace("does not depend on any axioms", "unexpected output"))
+
+
+def test_compiler_deadline_includes_version_probe(tmp_path, git_commit):
+    repo = tmp_path / "source"
+    lean = repo / "lean"
+    lean.mkdir(parents=True)
+    (lean / "lean-toolchain").write_text("leanprover/lean4:v4.35.0\n")
+    (lean / "lake-manifest.json").write_text("{}\n")
+    revision = git_commit(repo)
+    # Delay real process startup without inventing any compiler version or result.
+    launcher = tmp_path / "slow-start"
+    launcher.write_text(
+        "#!/usr/bin/env python3\n"
+        "import os, sys, time\n"
+        "time.sleep(3)\n"
+        "os.execv(sys.executable, [sys.executable, *sys.argv[1:]])\n"
+    )
+    launcher.chmod(0o700)
+    with pytest.raises(subprocess.TimeoutExpired) as error:
+        verify_formalization(repo, launcher, tmp_path / "out", revision=revision, timeout=1)
+    assert error.value.cmd == [str(launcher.resolve()), "--version"]
+    assert error.value.timeout == 1
+    assert not (tmp_path / "out").exists()
 
 
 @pytest.mark.parametrize("timeout", [0, 601])

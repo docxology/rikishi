@@ -109,7 +109,8 @@ def test_export_replay_gate_rejects_real_subprocess_failure(
     problem.write_text("fof(fact,axiom,p). fof(goal,conjecture,p).\n")
     prove(problem, tmp_path, 1, output=tmp_path / "original")
     output = tmp_path / "diagnostic"
-    with pytest.raises(ArtifactError, match="subset failed native replay"):
+    with pytest.raises(ArtifactError, match="subset failed native replay") as failure:
         diagnose(tmp_path / "original/capture.json", tmp_path, timeout=1, output=output)
+    assert "prover=e, timed_out=False, returncode=17, status=NoUniqueSZSStatus" in str(failure.value)
     assert not (output / "diagnostic.json").exists()
     assert load_capture(output / "subset-check/capture.json").returncode == 17

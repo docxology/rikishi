@@ -30,6 +30,19 @@ def _jar(tmp_path: Path, entries: dict[str, bytes] | None = None) -> Path:
     return path
 
 
+def test_sigma_builder_is_part_of_content_identity(tmp_path: Path):
+    def identity(builder: bytes) -> str:
+        manifest = MANIFEST.replace(b"Main-Class:", b"Built-By: " + builder + b"\r\nMain-Class:")
+        archive = _jar(tmp_path, {
+            "version.properties": VERSION,
+            "META-INF/MANIFEST.MF": manifest,
+            "example/Main.class": b"identical class bytes",
+        })
+        return jar_content_identity(archive, source_revision=REVISION).content_sha256
+
+    assert identity(b"Rikishi") != identity(b"other-builder")
+
+
 def test_every_resource_and_source_revision_affects_identity(tmp_path: Path):
     path = _jar(tmp_path)
     sigma = jar_content_identity(path, source_revision=REVISION)

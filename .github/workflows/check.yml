@@ -39,3 +39,215 @@ jobs:
           RIKISHI_PORTABLE_INPUTS: .rikishi/portable-inputs/ci
       - run: uv run --locked --no-sync python scripts/check_doc_links.py
       - run: uv build
+
+  native-macos:
+    # Apple Silicon macOS job for the full native gate (`make check`).
+    # The bootstrap and native suite require the checkout beneath a mounted
+    # external storage root with the documented parent layout
+    # (`Local/runtimes/elan`, `ActiveInferenceInstitute/Public/fep_formal`).
+    runs-on: macos-15
+    timeout-minutes: 360
+    permissions:
+      contents: read
+    env:
+      RIKISHI_STORAGE_ROOT: /Volumes/RikishiNative
+      RIKISHI_ROOT: /Volumes/RikishiNative/Username/docxology/Public/rikishi
+      RIKISHI_TEMPLATE_ROOT: /Volumes/RikishiNative/Username/docxology/Public/template
+      UV_PYTHON_INSTALL_DIR: /Volumes/RikishiNative/Local/runtimes/uv-python
+      UV_PYTHON: '3.12'
+      UV_MANAGED_PYTHON: '1'
+      RIKISHI_FEP_REPO: /Volumes/RikishiNative/Username/ActiveInferenceInstitute/Public/fep_formal
+      ELAN_HOME: /Volumes/RikishiNative/Local/runtimes/elan
+      RIKISHI_LEAN: /Volumes/RikishiNative/Local/runtimes/elan/toolchains/leanprover--lean4---v4.35.0/bin/lean
+      RIKISHI_PORTABLE_INPUTS: /Volumes/RikishiNative/Username/docxology/Public/rikishi/.rikishi/portable-inputs/ci
+    defaults:
+      run:
+        working-directory: /Volumes/RikishiNative/Username/docxology/Public/rikishi
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          enable-cache: false # scripts/env.sh selects the mounted cache
+
+      - name: Provision mounted external storage workspace
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          [[ "$(uname -m)" == "arm64" ]]
+          hdiutil create -size 40g -fs APFS -volname RikishiNative \
+            -type SPARSE -ov /tmp/rikishi-native.sparseimage
+          hdiutil attach /tmp/rikishi-native.sparseimage -mountpoint "$RIKISHI_STORAGE_ROOT"
+          mkdir -p "$(dirname "$RIKISHI_ROOT")"
+          rsync -a --exclude '.venv' --exclude 'output' --exclude '.rikishi' \
+            "$GITHUB_WORKSPACE/" "$RIKISHI_ROOT/"
+
+      - name: Install documented native prerequisites
+        run: |
+          set -euo pipefail
+          brew install graphviz pandoc pandoc-crossref poppler
+          brew install --cask basictex
+          export PATH="/Library/TeX/texbin:$PATH"
+          echo /Library/TeX/texbin >> "$GITHUB_PATH"
+          sudo tlmgr update --self
+          sudo tlmgr install collection-latexrecommended collection-latexextra \
+            collection-fontsrecommended collection-xetex
+          if [[ -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ]]; then
+            echo "RIKISHI_CHROMIUM=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" >> "$GITHUB_ENV"
+          else
+            brew install --cask chromium
+            echo "RIKISHI_CHROMIUM=/Applications/Chromium.app/Contents/MacOS/Chromium" >> "$GITHUB_ENV"
+          fi
+
+      - name: Check out the pinned renderer source
+        run: |
+          set -euo pipefail
+          # The production renderer and native tests resolve ../template.
+          [[ "$(dirname "$RIKISHI_TEMPLATE_ROOT")" == "$(dirname "$PWD")" ]]
+          git init "$RIKISHI_TEMPLATE_ROOT"
+          git -C "$RIKISHI_TEMPLATE_ROOT" remote add origin https://github.com/docxology/template.git
+          revision=efce6d6f5b3c4e8e2bbf92d8250855a0a9389ae8
+          git -C "$RIKISHI_TEMPLATE_ROOT" fetch --depth 1 origin "$revision"
+          git -C "$RIKISHI_TEMPLATE_ROOT" checkout --detach "$revision"
+
+      - name: Provision pinned Lean toolchain and fep_formal checkout
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          mkdir -p "$ELAN_HOME"
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          "$ELAN_HOME/bin/elan" toolchain install leanprover/lean4:v4.35.0
+          mkdir -p "$(dirname "$RIKISHI_FEP_REPO")"
+          git init "$RIKISHI_FEP_REPO"
+          git -C "$RIKISHI_FEP_REPO" remote add origin \
+            https://github.com/ActiveInferenceInstitute/fep_formal.git
+          git -C "$RIKISHI_FEP_REPO" fetch --depth 1 origin \
+            9a0694f16b8e89b66b2f7f8cc7426c650dd2c4de
+          git -C "$RIKISHI_FEP_REPO" checkout --detach FETCH_HEAD
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          cd "$RIKISHI_FEP_REPO/lean"
+          lake exe cache get
+
+      - name: Check the locked mounted runtime and prepare native inputs
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          uv python install --no-bin 3.12
+          uv sync --locked --python 3.12
+          uv run --locked --no-sync python -B - <<'PY'
+          import os
+          import sys
+          from pathlib import Path
+          root = Path(os.environ["RIKISHI_STORAGE_ROOT"])
+          if not root.is_mount() or sys.version_info[:2] != (3, 12):
+              raise SystemExit("Mounted storage and Python 3.12 are required")
+          for prefix in (sys.prefix, sys.base_prefix):
+              print(prefix)
+              if not Path(prefix).resolve(strict=True).is_relative_to(root):
+                  raise SystemExit("Python prefix outside mounted storage")
+          PY
+          uv run --locked --no-sync python scripts/sync_skills.py
+          uv run --locked --no-sync ruff check src tests scripts typings
+          uv run --locked --no-sync python - <<'PY'
+          import os
+          from pathlib import Path
+          from rikishi.manuscript_provenance import prepare_renderer
+          prepare_renderer(Path.cwd(), Path(os.environ["RIKISHI_TEMPLATE_ROOT"]))
+          PY
+          uv run --locked --no-sync basedpyright
+          mkdir -p .rikishi/portable-inputs .rikishi/results output
+          uv run --locked --no-sync python scripts/prepare_portable_inputs.py \
+            --output .rikishi/portable-inputs/ci
+          uv run --locked --no-sync rikishi bootstrap
+          uv run --locked --no-sync rikishi index
+          test -s .rikishi/ontology.sqlite
+          uv run --locked --no-sync rikishi verify-source
+
+      - name: Initialize the real Sigma profile and await Tomcat shutdown
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          uv run --locked --no-sync python - <<'PY'
+          import subprocess
+          import sys
+          import time
+          from pathlib import Path
+
+          sigma = [sys.executable, "scripts/runtime-sigma.py"]
+          translation = Path(".rikishi/sigma/core/KBs/SUMO.tptp")
+          with Path(".rikishi/runtime/ci-sigma.log").open("xb") as log:
+              server = subprocess.Popen([*sigma, "run"], stdout=log, stderr=log)
+              try:
+                  deadline = time.monotonic() + 900
+                  while time.monotonic() < deadline:
+                      if server.poll() is not None:
+                          raise SystemExit("Tomcat exited before the KB was ready")
+                      status = subprocess.run([*sigma, "status"], timeout=30, stderr=log)
+                      if status.returncode == 0 and translation.is_file() and translation.stat().st_size:
+                          break
+                      time.sleep(5)
+                  else:
+                      raise SystemExit("Sigma did not produce the real SUMO translation")
+              finally:
+                  if server.poll() is None:
+                      subprocess.run([*sigma, "stop"], check=True, timeout=60)
+                  server.wait(timeout=120)
+              if server.returncode != 0:
+                  raise SystemExit(f"Sigma exited with status {server.returncode}")
+          PY
+          test -s .rikishi/sigma/core/KBs/SUMO.tptp
+
+      - name: Check the mounted Mathlib worktree before read-only verification
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          mathlib="$RIKISHI_FEP_REPO/lean/.lake/packages/mathlib"
+          test -e "$mathlib/.git"
+          # Lake has just populated this disposable checkout. Let Git refresh its
+          # stat cache before the verifier repeats the check without index writes.
+          changes=$(GIT_OPTIONAL_LOCKS=1 git -C "$mathlib" status --porcelain --untracked-files=no)
+          if [[ -n "$changes" ]]; then
+            echo "Mathlib has tracked changes" >&2
+            exit 1
+          fi
+
+      - name: Build fresh formalization and publication packets with both provers
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          for destination in output/formalization output/research/e output/research/v \
+            output/research/fresh-cache output/inference output/bridge output/manuscript \
+            output/pdf output/docx output/web; do
+            if [[ -e "$destination" || -L "$destination" ]]; then
+              echo "Refusing to overwrite $destination" >&2
+              exit 1
+            fi
+          done
+          uv run --locked --no-sync rikishi fep-verify --output output/formalization
+          # The producers retain complete evidence on disk. Keep CLI JSON bounded.
+          uv run --locked --no-sync rikishi report | tail -c 4096
+          mkdir -p output/research
+          for prover in e v; do
+            uv run --locked --no-sync rikishi research-run "output/research/$prover" \
+              --prover "$prover" --workbook "$RIKISHI_PORTABLE_INPUTS/workbook.xlsx" | tail -c 4096
+            uv run --locked --no-sync rikishi research-verify "output/research/$prover/alignment-report.json" | tail -c 4096
+          done
+          uv run --locked --no-sync rikishi cache-diagnostic output/research/fresh-cache --timeout 60 | tail -c 4096
+          uv run --locked --no-sync rikishi inference-run output/inference --prover both --timeout 10 | tail -c 4096
+          uv run --locked --no-sync rikishi bridge-run output/bridge --prover both --timeout 10 | tail -c 4096
+          # Diagnostic identities only. Publication still requires independent digest custody.
+          shasum -a 256 output/inference/inference-report.json output/bridge/bridge-report.json
+
+      - name: Exercise production rendering in the full native suite and enforce coverage floors
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          uv run --locked --no-sync pytest --cov=rikishi --cov-report=term-missing \
+            --cov-report=json:output/coverage.json --junitxml=output/tests.xml
+          uv run --locked --no-sync python scripts/check_coverage.py \
+            --output output/coverage-gates.json
+          uv build

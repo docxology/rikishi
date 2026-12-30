@@ -107,10 +107,14 @@ def test_direct_family_saved_contradiction_and_all_deletions(
     problem = tmp_path / "subset.p"
     problem.write_text("\n".join(line for i, line in enumerate(fixture.read_text().splitlines())
                                  if i != removed) + "\n")
-    result = runtime.prove(problem, project_root, 2, prover=prover, output=family_output / "direct")
+    # Match the native Vampire replay budget for the complete path contradiction.
+    timeout = 5 if prover == "v" and removed is None else 2
+    result = runtime.prove(
+        problem, project_root, timeout, prover=prover, output=family_output / "direct",
+    )
     assert result["status"] == ("Unsatisfiable" if removed is None else "Satisfiable")
     assert not result["proved"]
-    report = diagnose(Path(str(result["capture"])), project_root, timeout=2,
+    report = diagnose(Path(str(result["capture"])), project_root, timeout=timeout,
                       output=family_output / "diagnostic")
     assert report["premise_count"] == (4 if removed is None else 0)
     assert report["subset_status"] == ("Unsatisfiable" if removed is None else "not_run")

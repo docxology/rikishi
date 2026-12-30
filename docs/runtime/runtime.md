@@ -190,6 +190,15 @@ capture receipts. This comparison establishes complete translated statement
 identity under the recorded policy; it supplies no source-ontology equivalence
 or independent proof-step verification.
 
+The core profile configuration contains absolute paths to both provers.
+Relocating the checkout can therefore change its digest even with identical
+classes, lock and translated statements. The native tests independently
+verify the captured invocation and complete statement sequence, then require
+the historical disclosure only for the registered inputs. For a relocated
+profile or a different executable digest they require `unknown` and a null
+binding. The positive controls exercise both registered families against
+the installed background. Relocation does not register a new observation.
+
 A supported bootstrap can rebuild the JAR with identical class bytes but a newer
 modification time than the copied serialized cache. Sigma then rebuilds the cache
 from copied constituent paths. Its generated standalone source comments contain
