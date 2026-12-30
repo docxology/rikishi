@@ -57,7 +57,7 @@ def verify_formalization(
     expected = _git(repo, "show", f"{commit}:lean/lean-toolchain").decode().strip()
     manifest = json.loads(_git(repo, "show", f"{commit}:lean/lake-manifest.json"))
     version = subprocess.run([str(compiler), "--version"], check=True, capture_output=True,
-                             text=True, timeout=10).stdout.strip()
+                             text=True, timeout=timeout).stdout.strip()
     match = re.search(r"lean4:v([0-9.]+)$", expected)
     if match is None or f"version {match.group(1)}," not in version:
         raise FormalVerificationError("Compiler version differs from pinned lean-toolchain")
