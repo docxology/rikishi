@@ -182,13 +182,13 @@
     ".rikishi/upstream/sigmakee/lib/objenesis-3.4.jar": "95488102feaf2e2858adf6b299353677dac6c15294006f8ed1c5556f8e3cd251",
     ".rikishi/upstream/sigmakee/lib/py4j-0.10.6.jar": "5fc0f190bb37cfe9623d92a43ad8d8263cbce7aadafb5c7c35f320f65b3b72a9",
     ".rikishi/upstream/sigmakee/lib/reflectasm-1.11.9.jar": "712b44da79a5b7f47a28cbfcb3d8ecfc872fae349c48aa4d3e38a5d69956afce",
-    ".rikishi/upstream/sigmakee/lib/sigmaAntlr.jar": "5f93a54bc1958c4635b36b6398392d948e1faf3ad97f0b5a61642cb45f708d81",
-    ".rikishi/upstream/sigmakee/lib/sigmaUtils.jar": "58429a5121d56481e040446bce2cdf20c6261459791e232b2b6c007fd0ea589e",
+    ".rikishi/upstream/sigmakee/lib/sigmaAntlr.jar": "02062f09d814249d7e11ce76c173adce53bbec7c826da883469353a2d58f306e",
+    ".rikishi/upstream/sigmakee/lib/sigmaUtils.jar": "167ba16291ee0264f965ed234686a587c023d193a93045f5c07b3becc3a13cb8",
     ".rikishi/upstream/sigmakee/lib/stanford-corenlp-4.5.7.jar": "0d8c74ddd1a199c5b1e50a8e91b056a225ece5763dde23eedc557106153da0d8",
     ".rikishi/upstream/sigmakee/lib/tomcat-jasper-9.0.107.jar": "ae545e316b4f4e33bdbcc169f5a564e8b1cb0e8e087a9ba469cc2680ce2a2077",
     ".rikishi/upstream/sigmakee/lib/tomcat-juli-9.0.107.jar": "703514e7c8aaef6551147ad34e92f52cdce7cc74048a8117eb0444f2204b91d8",
     ".rikishi/upstream/sigmakee/lib/tomcat-servlet-api-9.0.107.jar": "2cc0937d565531ffc3b79b1e11ff6560a1969bc83eb550245e98c18bcc192b64",
-    ".rikishi/upstream/sigmakee/lib/tptp.jar": "d53ab30dc6b0379dc4a1b6d0ef8939668b0ddcea44f6bea753e3a511441ff6ba"
+    ".rikishi/upstream/sigmakee/lib/tptp.jar": "e630d51b71cb9cf603a2affddc285bf4dd90cae9ef6ffa72f9245b343e508468"
   },
   "selections": [
     {

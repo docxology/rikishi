@@ -127,6 +127,20 @@ or JDK installation attestation.
 
 ## Archive identity and custody
 
+On Apple silicon, bootstrap builds the three sibling dependencies with the pinned
+JDK and Ant. Ant timestamps differ on fresh hosts. Before Sigma uses the files,
+bootstrap checks every uncompressed entry against the existing content pins and
+stages deterministic copies of `sigmaUtils.jar`, `sigmaAntlr.jar` and `tptp.jar`.
+Each copy stores the manifest first, then sorted file entries with fixed ZIP
+timestamps and no compression. The original sibling builds remain untouched.
+The staged copies must match the exact archive and content pins. After `dist`,
+the installed dependency bytes must also match the staged copies.
+
+Rebuild the native runtime with `rikishi bootstrap` before collecting new
+diagnostics. Replay a retained experiment with its original package revision.
+The current replay gate requires byte-for-byte agreement between retained and
+packaged authorities, including these three updated archive pins.
+
 `cache_jar_identity.jar_content_identity(path, source_revision=None)` returns a
 strict `JarContentIdentity`: `policy`, `content_sha256`, `source_revision`,
 `archive_sha256`, and `entry_count`. Authority `jar_contents` maps every

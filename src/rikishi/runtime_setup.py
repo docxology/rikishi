@@ -8,9 +8,15 @@ import platform
 import shutil
 import subprocess
 import tarfile
+import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
+from importlib.resources import files
 from pathlib import Path
+
+from rikishi.cache_inheritance import Authority
+from rikishi.cache_jar_identity import jar_content_identity
+from rikishi.runtime_artifacts import read_regular
 
 ROOT = Path(os.environ.get("RIKISHI_ROOT", Path.cwd())).resolve()
 STATE = ROOT / ".rikishi"
@@ -92,6 +98,46 @@ def apply_compatibility_patch(checkout: Path, specification: dict[str, str]) -> 
     run(["git", "apply", str(patch)], checkout)
     if hashlib.sha256(target.read_bytes()).hexdigest() != specification["after_sha256"]:
         raise RuntimeError("Compatibility patch produced unexpected content")
+
+
+def stage_dependency(source: Path, target: Path, *, content: str, archive: str) -> None:
+    """Stage an exact reproducible classpath copy without changing Ant's output."""
+    if jar_content_identity(source).content_sha256 != content:
+        raise ValueError(f"Unexpected dependency content: {source.name}")
+    with zipfile.ZipFile(source) as original, zipfile.ZipFile(target, "x") as staged:
+        # JAR streaming readers expect the manifest first. Use a fixed epoch and
+        # stored entries so neither file times nor the host zlib affect the pin.
+        for name in sorted(original.namelist(), key=lambda n: (n != "META-INF/MANIFEST.MF", n)):
+            if not name.endswith("/"):
+                staged.writestr(zipfile.ZipInfo(name), original.read(name))
+    identity = jar_content_identity(target)
+    if identity.archive_sha256 != archive or identity.content_sha256 != content:
+        raise ValueError(f"Unexpected staged dependency identity: {source.name}")
+
+
+def build_sigma(ant: Path, env: dict[str, str], staging: Path) -> None:
+    """Build pinned siblings first and pass their verified copies into Sigma's dist target."""
+    executable = str(ant / "bin/ant")
+    project = UPSTREAM / "sigmakee"
+    run([executable, "build.dependencies"], project, env)
+    # Installed clients can bootstrap an isolated root without a source tree.
+    pins = Authority.model_validate_json(
+        files("rikishi").joinpath("data/fresh-cache-v1.json").read_bytes()
+    )
+    options: list[str] = []
+    for sibling, name, prop in (
+        ("SigmaUtils", "sigmaUtils.jar", "sigma.utils.home"),
+        ("sigmaAntlr", "sigmaAntlr.jar", "sigma.antlr.home"),
+        ("TPTP-ANTLR", "tptp.jar", "tptp.home"),
+    ):
+        key = f".rikishi/upstream/sigmakee/lib/{name}"
+        stage_dependency(UPSTREAM / sibling / name, staging / name,
+                         content=pins.jar_contents[key].content_sha256, archive=pins.bindings[key])
+        options.append(f"-D{prop}={staging}")
+    run([executable, *options, "dist"], project, env)
+    for jar in staging.glob("*.jar"):
+        if read_regular(project / "lib" / jar.name) != read_regular(jar):
+            raise ValueError(f"Sigma installed a different dependency: {jar.name}")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -196,7 +242,11 @@ def main(argv: list[str] | None = None) -> None:
     run([str(java / "bin/java"), "-version"], env=env)
     run(["./configure"], UPSTREAM / "eprover", env)
     run(["make", "-j4"], UPSTREAM / "eprover", env)
-    run([str(ant / "bin/ant"), "dist"], UPSTREAM / "sigmakee", env)
+    if platform.system() == "Darwin" and platform.machine() == "arm64":
+        with tempfile.TemporaryDirectory(dir=tmp) as staging:
+            build_sigma(ant, env, Path(staging))
+    else:
+        run([str(ant / "bin/ant"), "dist"], UPSTREAM / "sigmakee", env)
     deployment = tomcat / "webapps/sigma"
     with zipfile.ZipFile(tomcat / "webapps/sigma.war") as application:
         for name in application.namelist():
