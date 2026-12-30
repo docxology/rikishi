@@ -5,6 +5,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 from typing import Final, Literal, assert_never
 
@@ -153,8 +154,11 @@ def _observe(directory: Path, mutation: Literal["none", "gap", "numbers", "table
     (directory / "pandoc.stderr").write_bytes(rendered.stderr)
     sandbox_flags = (["--no-sandbox"]
                      if os.environ.get("RIKISHI_CHROMIUM_NO_SANDBOX") == "1" else [])
+    # Keep the disposable macOS profile off the login keychain. Chrome can
+    # otherwise hang during shutdown after it has already emitted the DOM.
+    keychain_flags = ["--use-mock-keychain"] if sys.platform == "darwin" else []
     result = run_bounded([
-        executable, *sandbox_flags, "--headless=new", "--no-first-run", "--disable-background-networking",
+        executable, *sandbox_flags, *keychain_flags, "--headless=new", "--no-first-run", "--disable-background-networking",
         "--disable-component-update", "--disable-extensions", "--disable-sync", "--disable-gpu",
         f"--user-data-dir={directory / 'profile'}", "--window-size=800,900",
         "--dump-dom", "--virtual-time-budget=2000", paper.as_uri(),
