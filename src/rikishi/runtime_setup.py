@@ -100,7 +100,7 @@ def apply_compatibility_patch(checkout: Path, specification: dict[str, str]) -> 
         raise RuntimeError("Compatibility patch produced unexpected content")
 
 
-def stage_dependency(source: Path, target: Path, *, content: str, archive: str) -> None:
+def _stage_dependency(source: Path, target: Path, *, content: str, archive: str) -> None:
     """Stage an exact reproducible classpath copy without changing Ant's output."""
     if jar_content_identity(source).content_sha256 != content:
         raise ValueError(f"Unexpected dependency content: {source.name}")
@@ -115,7 +115,7 @@ def stage_dependency(source: Path, target: Path, *, content: str, archive: str) 
         raise ValueError(f"Unexpected staged dependency identity: {source.name}")
 
 
-def build_sigma(ant: Path, env: dict[str, str], staging: Path) -> None:
+def _build_sigma(ant: Path, env: dict[str, str], staging: Path) -> None:
     """Build pinned siblings first and pass their verified copies into Sigma's dist target."""
     executable = str(ant / "bin/ant")
     project = UPSTREAM / "sigmakee"
@@ -131,7 +131,7 @@ def build_sigma(ant: Path, env: dict[str, str], staging: Path) -> None:
         ("TPTP-ANTLR", "tptp.jar", "tptp.home"),
     ):
         key = f".rikishi/upstream/sigmakee/lib/{name}"
-        stage_dependency(UPSTREAM / sibling / name, staging / name,
+        _stage_dependency(UPSTREAM / sibling / name, staging / name,
                          content=pins.jar_contents[key].content_sha256, archive=pins.bindings[key])
         options.append(f"-D{prop}={staging}")
     run([executable, *options, "dist"], project, env)
@@ -244,7 +244,7 @@ def main(argv: list[str] | None = None) -> None:
     run(["make", "-j4"], UPSTREAM / "eprover", env)
     if platform.system() == "Darwin" and platform.machine() == "arm64":
         with tempfile.TemporaryDirectory(dir=tmp) as staging:
-            build_sigma(ant, env, Path(staging))
+            _build_sigma(ant, env, Path(staging))
     else:
         run([str(ant / "bin/ant"), "dist"], UPSTREAM / "sigmakee", env)
     deployment = tomcat / "webapps/sigma"

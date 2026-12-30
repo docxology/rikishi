@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from rikishi.cache_jar_identity import jar_content_identity
-from rikishi.runtime_setup import stage_dependency
+from rikishi.runtime_setup import _stage_dependency
 
 
 def _jar(path: Path, *, changed: bool = False, reverse: bool = False) -> None:
@@ -33,11 +33,11 @@ def test_staging_preserves_all_content_and_exact_archive(tmp_path: Path) -> None
     pinned = jar_content_identity(canonical)
     before = original.read_bytes()
     assert before != canonical.read_bytes()
-    stage_dependency(original, target, content=pinned.content_sha256, archive=pinned.archive_sha256)
+    _stage_dependency(original, target, content=pinned.content_sha256, archive=pinned.archive_sha256)
     assert original.read_bytes() == before
     assert target.read_bytes() == canonical.read_bytes()
     with pytest.raises(FileExistsError):
-        stage_dependency(original, target, content=pinned.content_sha256, archive=pinned.archive_sha256)
+        _stage_dependency(original, target, content=pinned.content_sha256, archive=pinned.archive_sha256)
 
 
 def test_staging_rejects_changed_resource_and_wrong_pin(tmp_path: Path) -> None:
@@ -48,7 +48,7 @@ def test_staging_rejects_changed_resource_and_wrong_pin(tmp_path: Path) -> None:
     _jar(changed, changed=True)
     pinned = jar_content_identity(canonical)
     with pytest.raises(ValueError, match="dependency content"):
-        stage_dependency(changed, target, content=pinned.content_sha256, archive=pinned.archive_sha256)
+        _stage_dependency(changed, target, content=pinned.content_sha256, archive=pinned.archive_sha256)
     assert not target.exists()
     with pytest.raises(ValueError, match="staged dependency identity"):
-        stage_dependency(canonical, target, content=pinned.content_sha256, archive="0" * 64)
+        _stage_dependency(canonical, target, content=pinned.content_sha256, archive="0" * 64)
