@@ -9,6 +9,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import pytest
+from core_disclosure import assert_core_disclosure
 
 from rikishi.runtime import prove
 from rikishi.runtime_artifacts import (
@@ -240,19 +241,14 @@ def test_frozen_core_contains_conjecture_free_vampire_refutation(
 
 
 @pytest.mark.integration
-def test_actual_core_queries_disclose_bound_contradiction_without_changing_query_scope(
-    core_queries: Path,
+def test_actual_core_queries_bind_disclosure_without_changing_query_scope(
+    project_root: Path, core_queries: Path,
 ) -> None:
     for label in ("positive", "negative", "e-regression"):
         report = json.loads((core_queries / (label + ".json")).read_text())
         assert report["evidence"] == "sha256_verified", report
-        assert report["negative_control_context"] == "contradictory_translated_axioms_previously_observed"
-        assert report["negative_control_context_binding"] == {
-            "scope": "complete_translated_background_statement_sequence",
-            "fingerprint_policy": "tptp-statement-text-newline-join-v1",
-            "sha256": "ab478bdfc42d614399c8e016a3bfbfc36f9a4578d029e8ac56bbf23144c959df",
-            "count": 36697,
-        }
+        assert_core_disclosure(project_root, core_queries / (label + ".log"), report,
+                               "e" if label == "e-regression" else "v")
         assert report["semantic_validation"] is False
         assert report["validation_scope"] == "translated_query_only"
         assert report["consistency"] == "not_established"

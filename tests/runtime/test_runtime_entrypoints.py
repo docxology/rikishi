@@ -11,6 +11,7 @@ from threading import Thread
 from uuid import uuid4
 
 import pytest
+from core_disclosure import assert_core_disclosure
 
 from rikishi.runtime_query import QueryBudgets, _query_budgets, run_query
 from rikishi.runtime_query import main as query
@@ -170,10 +171,7 @@ def test_real_native_query_binds_structured_result(project_root, tmp_path, capsy
     assert report["validation_scope"] == "translated_query_only"
     assert not report["semantic_validation"]
     assert report["evidence"] == "sha256_verified"
-    assert report["negative_control_context"] == "contradictory_translated_axioms_previously_observed"
-    assert report["negative_control_context_binding"]["scope"] == (
-        "complete_translated_background_statement_sequence"
-    )
+    assert_core_disclosure(project_root, output, report, "e")
     assert sidecar["invocation_id"] == report["invocation_id"]
     with pytest.raises(SystemExit):
         query(project_root, ["(subclass Human Animal)", "--output", str(output)])

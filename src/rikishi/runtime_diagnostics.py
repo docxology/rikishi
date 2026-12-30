@@ -123,7 +123,11 @@ def diagnose(capture_path: Path, root: Path, *, timeout: int = 5, output: Path) 
         subset_statuses = set(SZS_STATUS.findall(verified_bytes(subset.stdout, subset_directory).decode("utf-8")))
         subset_status = next(iter(subset_statuses)) if len(subset_statuses) == 1 else "NoUniqueSZSStatus"
         if subset.timed_out or subset.returncode != 0 or subset_status not in {"Theorem", "Unsatisfiable", "ContradictoryAxioms"}:
-            raise ArtifactError("exported proof subset failed native replay validation")
+            raise ArtifactError(
+                "exported proof subset failed native replay validation: "
+                f"prover={capture.prover}, timed_out={subset.timed_out}, "
+                f"returncode={subset.returncode}, status={subset_status}"
+            )
     report: dict[str, object] = {
         "status": status, "prover": capture.prover,
         "returncode": result.returncode, "timed_out": result.timed_out,
