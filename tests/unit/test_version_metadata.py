@@ -3,6 +3,7 @@ import re
 import shutil
 import tomllib
 from collections.abc import Callable, Mapping
+from datetime import date
 from hashlib import sha256
 from pathlib import Path
 from typing import Literal, assert_never
@@ -18,6 +19,28 @@ from rikishi.dashboard import create_app
 from rikishi.ontology import OntologyIndex
 
 
+def _locked_version(version: str) -> str:
+    """Validate the authored date before normalizing the editable package version."""
+    if not re.fullmatch(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}(?:\.[0-9]+)?", version):
+        raise ValueError(version)
+    date.fromisoformat(version[:10].replace(".", "-"))
+    return ".".join(str(int(part)) for part in version.split("."))
+
+
+@pytest.mark.parametrize(
+    ("version", "locked"),
+    [("2027.01.03", "2027.1.3"), ("2028.02.29.02", "2028.2.29.2")],
+)
+def test_calendar_lock_normalization(version: str, locked: str) -> None:
+    assert _locked_version(version) == locked
+
+
+@pytest.mark.parametrize("version", ["2027.02.29", "2027.1.3", "2027.01.03.dev1", "1.1.0"])
+def test_calendar_lock_rejects_invalid_dates_and_shapes(version: str) -> None:
+    with pytest.raises(ValueError):
+        _locked_version(version)
+
+
 def test_release_metadata_agrees_with_runtime_version(project_root: Path) -> None:
     # Given the actual package, lockfile, citation and archive metadata.
     project = tomllib.loads((project_root / "pyproject.toml").read_text())["project"]
@@ -27,11 +50,13 @@ def test_release_metadata_agrees_with_runtime_version(project_root: Path) -> Non
     archive = json.loads((project_root / ".zenodo.json").read_text())
 
     # When their machine-consumed release identities are compared.
-    versions = {project["version"], locked_project["version"], citation["version"], archive["version"]}
+    code = json.loads((project_root / "codemeta.json").read_text())
+    versions = {project["version"], citation["version"], archive["version"], code["version"]}
 
     # Then every release surface identifies the same runtime.
     assert versions == {__version__}
-    assert re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", __version__)
+    assert locked_project["version"] == _locked_version(__version__)
+    assert code["license"] == f"https://spdx.org/licenses/{project['license']}"
     assert citation["repository-code"] == "https://github.com/docxology/rikishi"
     assert citation["license"].lower() == archive["license"].lower() == project["license"].lower()
     assert citation["title"] == archive["title"]

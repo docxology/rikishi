@@ -2,15 +2,17 @@ manuscript_dir: docs/manuscript
 
 paper:
   title: "Inspecting Source Formulas and Asserted Edges in Rikishi"
-  version: "1.1.0"
-  date: "2026-12-26"
+  version: "2026.12.31"
+  date: "2026-12-31"
 
 authors:
   - name: Daniel Ari Friedman
     orcid: "0000-0001-6232-9096"
 
 publication:
-  release_status: "released tag v1.1.0"
+  release_status: "unreleased"
+  intended_version: "2026.12.31"
+  last_published_version: "1.1.0"
   github_repository: docxology/rikishi
   repository_url: https://github.com/docxology/rikishi
 
