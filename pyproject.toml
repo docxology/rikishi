@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rikishi"
-version = "1.1.0"
+version = "2026.12.31"
 description = "A reproducible SUMO ontology workbench with source provenance, inference, and FEP research connections"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -17,6 +17,9 @@ dependencies = [
   "python-docx>=1.1,<2", "pillow>=13.0.0", "defusedxml>=0.7,<1",
   "pydantic>=2.10,<3",
 ]
+
+[project.urls]
+Repository = "https://github.com/docxology/rikishi"
 
 [project.scripts]
 rikishi = "rikishi.cli:main"

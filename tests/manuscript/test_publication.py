@@ -11,7 +11,7 @@ import yaml
 from pydantic import JsonValue, ValidationError
 
 from rikishi import fep
-from rikishi.manuscript_provenance import CorpusMeasurement
+from rikishi.manuscript_provenance import CorpusMeasurement, hydrate_manuscript
 from rikishi.publication import (
     PublicationContext,
     load_publication_context,
@@ -114,6 +114,23 @@ def publication_root(tmp_path: Path, project_root: Path) -> Path:
     }
     (root / FORMAL).write_text(json.dumps(receipt))
     return root
+
+
+def test_native_archive_citations_keep_the_published_edition(
+    project_root: Path, publication_root: Path, corpus: CorpusMeasurement
+) -> None:
+    # Use the real DOI policy and an independent development version in the fixture.
+    (publication_root / CONFIG).write_bytes((project_root / CONFIG).read_bytes())
+    (publication_root / "pyproject.toml").write_text('[project]\nversion = "2027.01.03"\n')
+    context = load_publication_context(publication_root, corpus, rendered_at=NOW)
+    source = (project_root / "docs/manuscript/native/rikishi.md.in").read_text()
+    paragraph, = (part for part in source.split("\n\n") if "{{MANUSCRIPT_VERSION_DOI}}" in part)
+    rendered = hydrate_manuscript(paragraph, corpus, values=context.values).text
+    assert "manuscript version 1.1.0" in rendered
+    assert "software version 1.1.0" in rendered
+    assert "development build uses Rikishi 2027.01.03" in rendered
+    for record in ("23987670", "23987671", "23987623"):
+        assert f"https://doi.org/10.5281/zenodo.{record}" in rendered
 
 
 @pytest.mark.parametrize("style", [

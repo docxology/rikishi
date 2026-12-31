@@ -16,7 +16,7 @@
   "workbook_rows": [13, 23, 33, 54, 86, 155, 176, 177, 190, 192, 217, 431],
   "workbook_columns": ["D", "E", "H", "I", "J", "K", "L"],
   "bindings": {
-    "uv.lock": "fd0046b75cd5a8fdfeff90ed34b810330fdc9765779f1e5e4879e347d4763ea0",
+    "uv.lock": "f3a6d58d9da63bcf631934118bca3e4a12e38a72c995eab08df2af7c03e7798c",
     "config/sumo.lock.json": "0f8e785684de54ce36e1bc21c12f60a71e957fdc7d43cbb9bb3a410e0c85ac55"
   },
   "senses": [

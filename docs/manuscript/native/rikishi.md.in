@@ -29,11 +29,12 @@ or biological validity of the Free Energy Principle (FEP).
 
 The manuscript's concept digital object identifier (DOI), covering all versions,
 is [{{MANUSCRIPT_CONCEPT_DOI}}](https://doi.org/{{MANUSCRIPT_CONCEPT_DOI}}).
-The version {{SOFTWARE_VERSION}} manuscript is identified by
+The archived manuscript version 1.1.0 is identified by
 [{{MANUSCRIPT_VERSION_DOI}}](https://doi.org/{{MANUSCRIPT_VERSION_DOI}})
 and its [Zenodo version record]({{MANUSCRIPT_VERSION_RECORD}}).
-The separately archived software version {{SOFTWARE_VERSION}} is identified by
+The archived software version 1.1.0 is identified by
 [{{SOFTWARE_VERSION_DOI}}](https://doi.org/{{SOFTWARE_VERSION_DOI}}).
+This development build uses Rikishi {{SOFTWARE_VERSION}}.
 
 # SUMO foundations and scholarship {#sec:sumo}
 

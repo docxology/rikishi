@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## [2026.12.31] (planned)
+
+### Changed
+
+- Use calendar versions for new development. Keep the archived software
+  and manuscript citations tied to the 1.1.0 editions.
+
 ### Security
 
 - Require Pillow 13.0.0 or newer and lock the current environment to 13.0.0.

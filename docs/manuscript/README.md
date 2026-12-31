@@ -99,6 +99,11 @@ for child, parents in report["parents"].items():
 lines.append("}")
 subprocess.run(["dot", "-Tpng", "-o", str(image)],
                input="\n".join(lines), text=True, check=True)
+# The HTML edition resolves the same figure relative to output/web.
+web_image = Path("output/web/figures") / image.name
+web_image.parent.mkdir(parents=True, exist_ok=True)
+web_image.write_bytes(image.read_bytes())
+assert web_image.read_bytes() == image.read_bytes()
 PYTHON
 
 cd "$renderer"

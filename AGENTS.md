@@ -29,6 +29,11 @@ Keep canonical upstream and `fep_formal` checkouts unchanged. Upstream reports n
 an independently reproduced finding and reviewed public evidence; private research
 stays private. Record current acceptance evidence under `.omo/evidence/`.
 
+Keep secrets out of Git and public evidence. Never force-push to shared
+branches or change published tags. Use the documented inputs and tools
+to rebuild generated artifacts. Keep the archived software and manuscript identifiers tied
+to their published editions.
+
 Author skills in `.agents/skills/`; `skills/` is its distribution projection.
 Run `uv run python scripts/sync_skills.py --write` after edits; `make check`
 rejects drift, missing copies and unexpected distribution entries.

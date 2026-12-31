@@ -49,7 +49,7 @@ from a synthetic local catalog.
 
 ## Install and choose a workflow
 
-This checkout identifies software version **1.1.0**. Download the packages and
+This checkout tracks the planned **2026.12.31** software version. Download the packages and
 manuscript built from the tagged source through the
 [1.1.0 GitHub release](https://github.com/docxology/rikishi/releases/tag/v1.1.0).
 Follow the [release notes](docs/publication/release-notes-1.1.0.md),
