@@ -182,7 +182,7 @@ def main(argv: list[str] | None = None) -> None:
         archive("https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.123/bin/apache-tomcat-9.0.123.tar.gz", "tomcat.tar.gz", "64b1130e719399c0a409e6996081433b16af8d9c89266c7aaa9849af70a1815feca91e13896f5ccc41451dc5759716d1c84882682de955822c30509de102f290")
     wordnet = RUNTIME / "WordNet-3.0"
     if not wordnet.exists():
-        archive("https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz", "wordnet.tar.gz", "640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52", "sha256")
+        archive("https://cdn.netbsd.org/pub/pkgsrc/distfiles/WordNet-3.0.tar.gz", "wordnet.tar.gz", "640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52", "sha256")
     vampire = RUNTIME / "vampire"
     if platform.system() == "Darwin" and platform.machine() == "arm64" and not vampire.exists():
         package = RUNTIME / "vampire.zip"
